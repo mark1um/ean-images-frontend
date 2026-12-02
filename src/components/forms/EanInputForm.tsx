@@ -66,65 +66,56 @@ export function EanInputForm({ onSubmit, isLoading }: EanInputFormProps) {
     (inputMode === 'file' && selectedFile !== null);
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="card glow-blue">
-        {/* Tabs */}
-        <div className="flex gap-1 p-1 bg-slate-800/50 rounded-xl mb-6">
-          <button
-            type="button"
-            onClick={() => setInputMode('text')}
-            className={cn(
-              'flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-medium transition-all',
-              inputMode === 'text'
-                ? 'bg-blue-600 text-white shadow-lg'
-                : 'text-slate-400 hover:text-slate-200'
-            )}
-          >
-            <FileText className="w-4 h-4" />
-            Colar EANs
-          </button>
-          <button
-            type="button"
-            onClick={() => setInputMode('file')}
-            className={cn(
-              'flex-1 flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg text-sm font-medium transition-all',
-              inputMode === 'file'
-                ? 'bg-blue-600 text-white shadow-lg'
-                : 'text-slate-400 hover:text-slate-200'
-            )}
-          >
-            <Upload className="w-4 h-4" />
-            Enviar planilha
-          </button>
+    <form onSubmit={handleSubmit}>
+      {/* Etiqueta de gôndola: as barras no topo, o campo e a ação na mesma peça */}
+      <div className="card">
+        <div className="barras hidden sm:block" aria-hidden="true" />
+        <div className="mb-2 flex border-b border-linha-forte sm:mt-4">
+          {([
+            ['text', 'Colar EANs', FileText],
+            ['file', 'Enviar planilha', Upload],
+          ] as const).map(([mode, label, Icon]) => (
+            <button
+              key={mode}
+              type="button"
+              aria-pressed={inputMode === mode}
+              onClick={() => setInputMode(mode)}
+              className={cn(
+                '-mb-px flex min-h-[48px] flex-1 items-center justify-center gap-2 border-b-2 px-2 text-sm font-semibold',
+                inputMode === mode ? 'border-acao text-acao' : 'border-transparent text-tinta-2 hover:text-tinta'
+              )}
+            >
+              <Icon className="h-4 w-4" aria-hidden="true" />
+              {label}
+            </button>
+          ))}
         </div>
 
         {/* Modo texto */}
         {inputMode === 'text' && (
           <div className="space-y-3">
-            <label className="block text-sm font-medium text-slate-300">
+            <label htmlFor="eans" className="block text-sm font-medium text-tinta-2">
               Cole seus EANs abaixo
-              <span className="text-slate-500 font-normal ml-2">
-                (separados por vírgula, ponto-e-vírgula ou nova linha)
+              <span className="ml-2 hidden font-normal text-tinta-3 sm:inline">
+                (um por linha ou separados por vírgula ou ponto-e-vírgula)
               </span>
             </label>
             <textarea
+              id="eans"
               value={eanText}
               onChange={(e) => setEanText(e.target.value)}
               placeholder={'7891234567890\n7891234567891\n7891234567892'}
-              rows={8}
+              rows={5}
               disabled={isLoading}
-              className="input-field resize-none font-mono text-sm"
+              className="input-field block min-h-[11rem] resize-y py-3 font-mono leading-relaxed sm:min-h-[14rem]"
             />
-            <p className="text-xs text-slate-500">
-              Suporta EAN-8, EAN-12, EAN-13 e EAN-14. Duplicados são removidos automaticamente.
-            </p>
           </div>
         )}
 
         {/* Modo arquivo */}
         {inputMode === 'file' && (
           <div className="space-y-3">
-            <label className="block text-sm font-medium text-slate-300">
+            <label htmlFor="eans" className="block text-sm font-medium text-tinta-2">
               Faça upload do seu arquivo
             </label>
 
@@ -132,37 +123,35 @@ export function EanInputForm({ onSubmit, isLoading }: EanInputFormProps) {
               <div
                 {...getRootProps()}
                 className={cn(
-                  'border-2 border-dashed rounded-xl p-10 text-center cursor-pointer transition-all duration-200',
+                  'flex min-h-[11rem] cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 text-center transition-colors duration-200 sm:min-h-[14rem]',
                   isDragActive
-                    ? 'border-blue-500 bg-blue-950/30'
-                    : 'border-slate-700 hover:border-slate-500 hover:bg-slate-800/30'
+                    ? 'border-acao bg-acao-suave'
+                    : 'border-linha-forte hover:border-linha-forte hover:bg-rebaixo'
                 )}
               >
                 <input {...getInputProps()} />
-                <Upload className="w-10 h-10 text-slate-500 mx-auto mb-3" />
-                <p className="text-slate-300 font-medium">
+                <Upload className="mb-3 h-10 w-10 text-tinta-3" />
+                <p className="text-tinta-2 font-medium">
                   {isDragActive ? 'Solte o arquivo aqui' : 'Arraste ou clique para selecionar'}
                 </p>
-                <p className="text-slate-500 text-sm mt-1">
+                <p className="text-tinta-3 text-sm mt-1">
                   .xlsx, .csv ou .txt — máximo 5MB e 10.000 EANs
-                </p>
-                <p className="text-slate-600 text-xs mt-2">
-                  Lemos todas as células da primeira aba. Outras colunas (nome, preço) são ignoradas.
                 </p>
               </div>
             ) : (
-              <div className="flex items-center gap-3 p-4 bg-slate-800/50 border border-slate-700 rounded-xl">
-                <FileText className="w-8 h-8 text-blue-400 flex-shrink-0" />
+              <div className="flex min-h-[11rem] items-center gap-3 rounded-lg border border-linha-forte bg-rebaixo p-4 sm:min-h-[14rem]">
+                <FileText className="w-8 h-8 text-acao flex-shrink-0" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-slate-200 font-medium truncate">{selectedFile.name}</p>
-                  <p className="text-slate-500 text-sm">
+                  <p className="text-tinta font-medium truncate">{selectedFile.name}</p>
+                  <p className="text-tinta-3 text-sm">
                     {(selectedFile.size / 1024).toFixed(1)} KB
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedFile(null)}
-                  className="p-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-700 rounded-lg transition-colors"
+                  aria-label="Remover arquivo"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center text-tinta-3 hover:text-tinta hover:bg-rebaixo rounded-lg transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -177,7 +166,7 @@ export function EanInputForm({ onSubmit, isLoading }: EanInputFormProps) {
             <button
               type="button"
               onClick={() => setShowCoupon(true)}
-              className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-blue-400 transition-colors"
+              className="flex items-center gap-1.5 text-sm text-tinta-3 hover:text-acao transition-colors"
             >
               <Tag className="w-3.5 h-3.5" />
               Tenho um cupom de desconto
@@ -195,7 +184,7 @@ export function EanInputForm({ onSubmit, isLoading }: EanInputFormProps) {
               <button
                 type="button"
                 onClick={() => { setShowCoupon(false); setCouponCode(''); }}
-                className="p-3 text-slate-400 hover:text-slate-200 hover:bg-slate-700 rounded-xl transition-colors"
+                className="p-3 text-tinta-3 hover:text-tinta hover:bg-rebaixo rounded-xl transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -203,17 +192,16 @@ export function EanInputForm({ onSubmit, isLoading }: EanInputFormProps) {
           )}
         </div>
         */}
-      </div>
 
-      {/* CTA Button */}
+      
       <button
         type="submit"
         disabled={!isValid || isLoading}
-        className="btn-primary w-full py-4 text-lg"
+        className="btn-primary mt-4 w-full px-2 sm:text-lg"
       >
         {isLoading ? (
           <>
-            <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            <span className="w-5 h-5 border-2 border-linha-forte border-t-transparent rounded-full animate-spin" />
             Analisando...
           </>
         ) : (
@@ -223,6 +211,13 @@ export function EanInputForm({ onSubmit, isLoading }: EanInputFormProps) {
           </>
         )}
       </button>
+
+        <p className="mt-4 text-sm text-tinta-3">
+          {inputMode === 'text'
+            ? 'Aceita EAN-8, EAN-12, EAN-13 e EAN-14. Duplicados são removidos.'
+            : 'Lemos a primeira aba. Outras colunas (nome, preço) são ignoradas.'}
+        </p>
+      </div>
     </form>
   );
 }

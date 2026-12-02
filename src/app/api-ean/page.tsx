@@ -138,11 +138,11 @@ const faqs = [
 
 function Code({ label, code }: { label: string; code: string }) {
   return (
-    <figure className="rounded-lg border border-slate-700 bg-slate-900">
-      <figcaption className="border-b border-slate-700 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+    <figure className="rounded-lg border border-linha-forte bg-superficie">
+      <figcaption className="border-b border-linha-forte px-4 py-2 text-xs font-semibold uppercase tracking-wide text-tinta-3">
         {label}
       </figcaption>
-      <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-cyan-100">
+      <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-acao">
         <code>{code}</code>
       </pre>
     </figure>
@@ -216,21 +216,19 @@ export default async function ApiEanPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-fundo">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden py-16 md:py-20 border-b border-slate-800">
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 pointer-events-none" />
-        <div className="absolute top-8 left-1/2 -translate-x-1/2 w-[540px] h-[240px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+      <section className="relative overflow-hidden py-16 md:py-20 border-b border-linha">
         <div className="relative max-w-4xl mx-auto px-4 text-center">
-          <span className="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full text-xs font-semibold mb-4">
+          <span className="inline-block px-3 py-1 bg-acao-suave text-acao rounded-full text-xs font-semibold mb-4">
             Para desenvolvedores
           </span>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">{pageTitle}</h1>
-          <p className="text-base md:text-lg text-slate-300 max-w-2xl mx-auto">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-tinta mb-4">{pageTitle}</h1>
+          <p className="text-base md:text-lg text-tinta-2 max-w-2xl mx-auto">
             Envie o código de barras e receba a foto, o nome e a descrição do produto. Consulta grátis, pagamento por
             uso via PIX, a partir de {formatPerCredit(lowest, 1)} por imagem.
           </p>
@@ -248,8 +246,8 @@ export default async function ApiEanPage() {
       <div className="max-w-4xl mx-auto px-4 py-16 md:py-20 space-y-16">
         {/* Resumo */}
         <section>
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">O que é a EAN Images API</h2>
-          <div className="space-y-4 text-slate-300 leading-relaxed">
+          <h2 className="text-2xl md:text-3xl font-bold text-tinta mb-4">O que é a EAN Images API</h2>
+          <div className="space-y-4 text-tinta-2 leading-relaxed">
             <p>
               A EAN Images API é uma API REST brasileira que devolve imagens e dados de produtos a partir do EAN/GTIN,
               o número do código de barras. É usada por ERPs, PDVs, integradores de marketplace, apps de delivery e
@@ -268,16 +266,16 @@ export default async function ApiEanPage() {
 
         {/* Como funciona */}
         <section>
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Como funciona</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-tinta mb-6">Como funciona</h2>
           <div className="grid gap-4 md:grid-cols-3">
             {[
               { step: '1. Consulte (grátis)', text: 'Pergunte se temos foto e dados de um EAN ou de uma lista. A consulta responde sim ou não: ela não entrega a foto. Nada é cobrado.' },
               { step: '2. Pegue a foto e os dados (créditos)', text: 'Peça a foto e/ou o nome e a descrição dos produtos encontrados: 1 crédito cada, só na primeira vez. A resposta traz o link da foto. Se o saldo não cobre o lote, nada é cobrado.' },
               { step: '3. Use', text: 'Baixe a imagem pelo link e grave nome e descrição no seu sistema. O conteúdo liberado fica disponível para a sua conta.' },
             ].map((item) => (
-              <div key={item.step} className="rounded-lg border border-slate-700 bg-slate-900/50 p-5">
-                <h3 className="font-semibold text-white">{item.step}</h3>
-                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{item.text}</p>
+              <div key={item.step} className="rounded-lg border border-linha-forte bg-superficie p-5">
+                <h3 className="font-semibold text-tinta">{item.step}</h3>
+                <p className="mt-2 text-sm text-tinta-3 leading-relaxed">{item.text}</p>
               </div>
             ))}
           </div>
@@ -285,39 +283,39 @@ export default async function ApiEanPage() {
 
         {/* Exemplos */}
         <section className="space-y-6">
-          <h2 className="text-2xl md:text-3xl font-bold text-white">Exemplo: teste agora, sem cadastro</h2>
-          <p className="text-slate-300 leading-relaxed">
+          <h2 className="text-2xl md:text-3xl font-bold text-tinta">Exemplo: teste agora, sem cadastro</h2>
+          <p className="text-tinta-2 leading-relaxed">
             A consulta de um EAN funciona até sem chave. Ela responde se temos a foto e os dados, mas ainda não
             entrega a foto. Rode no terminal:
           </p>
           <Code label="Requisição" code={availabilityExample} />
           <Code label="Resposta" code={availabilityResponse} />
-          <h3 className="text-xl font-semibold text-white pt-4">Pegar a foto e os dados</h3>
-          <p className="text-slate-300 leading-relaxed">
+          <h3 className="text-xl font-semibold text-tinta pt-4">Pegar a foto e os dados</h3>
+          <p className="text-tinta-2 leading-relaxed">
             Para receber a foto, o nome e a descrição, use a chave criada no painel no endpoint de liberação (até 100
             EANs por chamada, 1 crédito pela foto e 1 pelos dados). A resposta traz o link de download da foto e o
             conteúdo do produto:
           </p>
           <Code label="Requisição" code={unlockExample} />
           <Code label="Resposta (resumida)" code={unlockResponse} />
-          <p className="text-sm text-slate-400">
-            Referência completa em <a href={apiDocsUrl} className="text-cyan-300 hover:underline">{apiDocsUrl.replace('https://', '')}</a> e
-            especificação OpenAPI em <a href={apiOpenApiUrl} className="text-cyan-300 hover:underline">{apiOpenApiUrl.replace('https://', '')}</a>.
+          <p className="text-sm text-tinta-3">
+            Referência completa em <a href={apiDocsUrl} className="text-acao hover:underline">{apiDocsUrl.replace('https://', '')}</a> e
+            especificação OpenAPI em <a href={apiOpenApiUrl} className="text-acao hover:underline">{apiOpenApiUrl.replace('https://', '')}</a>.
           </p>
         </section>
 
         {/* Preços */}
         <section id="precos">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">Preços da API</h2>
-          <p className="text-slate-300 mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold text-tinta mb-2">Preços da API</h2>
+          <p className="text-tinta-2 mb-8">
             1 crédito = 1 imagem ou os dados (nome + descrição) de 1 produto. De {formatPerCredit(highest, 1)} a{' '}
             {formatPerCredit(lowest, 1)} por crédito, conforme o volume. Tudo via PIX.
           </p>
 
-          <h3 className="text-lg font-semibold text-white mb-3">Créditos avulsos (não vencem)</h3>
-          <div className="overflow-x-auto rounded-lg border border-slate-700">
+          <h3 className="text-lg font-semibold text-tinta mb-3">Créditos avulsos (não vencem)</h3>
+          <div className="overflow-x-auto rounded-lg border border-linha-forte">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-900 text-slate-400">
+              <thead className="bg-superficie text-tinta-3">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Pacote</th>
                   <th className="px-4 py-3 font-semibold">Créditos</th>
@@ -325,10 +323,10 @@ export default async function ApiEanPage() {
                   <th className="px-4 py-3 font-semibold">Por imagem</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800 text-slate-300">
+              <tbody className="divide-y divide-linha text-tinta-2">
                 {pricing.packages.map((p) => (
                   <tr key={p.code}>
-                    <td className="px-4 py-3 font-medium text-white">{p.name}</td>
+                    <td className="px-4 py-3 font-medium text-tinta">{p.name}</td>
                     <td className="px-4 py-3">{p.credits.toLocaleString('pt-BR')}</td>
                     <td className="px-4 py-3">{formatCents(p.priceCents)}</td>
                     <td className="px-4 py-3">{formatPerCredit(p.priceCents, p.credits)}</td>
@@ -338,10 +336,10 @@ export default async function ApiEanPage() {
             </table>
           </div>
 
-          <h3 className="text-lg font-semibold text-white mt-8 mb-3">Planos mensais (PIX, sem renovação automática)</h3>
-          <div className="overflow-x-auto rounded-lg border border-slate-700">
+          <h3 className="text-lg font-semibold text-tinta mt-8 mb-3">Planos mensais (PIX, sem renovação automática)</h3>
+          <div className="overflow-x-auto rounded-lg border border-linha-forte">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-900 text-slate-400">
+              <thead className="bg-superficie text-tinta-3">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Plano</th>
                   <th className="px-4 py-3 font-semibold">Créditos por mês</th>
@@ -349,10 +347,10 @@ export default async function ApiEanPage() {
                   <th className="px-4 py-3 font-semibold">Por imagem</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800 text-slate-300">
+              <tbody className="divide-y divide-linha text-tinta-2">
                 {pricing.plans.map((p) => (
                   <tr key={p.code}>
-                    <td className="px-4 py-3 font-medium text-white">{p.name}</td>
+                    <td className="px-4 py-3 font-medium text-tinta">{p.name}</td>
                     <td className="px-4 py-3">{p.monthlyQuota.toLocaleString('pt-BR')}</td>
                     <td className="px-4 py-3">{formatCents(p.priceCents)}/mês</td>
                     <td className="px-4 py-3">{formatPerCredit(p.priceCents, p.monthlyQuota)}</td>
@@ -361,34 +359,34 @@ export default async function ApiEanPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-4 text-sm text-slate-400">
+          <p className="mt-4 text-sm text-tinta-3">
             Conta nova ganha créditos de boas-vindas. Precisa de mais volume? Fale com a gente pelo{' '}
-            <Link href="/contato" className="text-cyan-300 hover:underline">contato</Link>.
+            <Link href="/contato" className="text-acao hover:underline">contato</Link>.
           </p>
         </section>
 
         {/* Para quem */}
         <section>
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Para quem é</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-tinta mb-6">Para quem é</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {useCases.map((useCase) => (
-              <div key={useCase.title} className="rounded-lg border border-slate-700 bg-slate-900/50 p-5">
-                <h3 className="font-semibold text-white">{useCase.title}</h3>
-                <p className="mt-2 text-sm text-slate-400 leading-relaxed">{useCase.text}</p>
+              <div key={useCase.title} className="rounded-lg border border-linha-forte bg-superficie p-5">
+                <h3 className="font-semibold text-tinta">{useCase.title}</h3>
+                <p className="mt-2 text-sm text-tinta-3 leading-relaxed">{useCase.text}</p>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-slate-300 leading-relaxed">
+          <p className="mt-6 text-tinta-2 leading-relaxed">
             Não é desenvolvedor e só quer as fotos de uma lista de produtos? Use a{' '}
-            <Link href="/" className="text-cyan-300 hover:underline">busca do site</Link>: sem cadastro, paga via PIX e
+            <Link href="/" className="text-acao hover:underline">busca do site</Link>: sem cadastro, paga via PIX e
             recebe um ZIP por e-mail.
           </p>
         </section>
 
         {/* Guias */}
         <section>
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Guias de integração</h2>
-          <ul className="space-y-2 text-cyan-300">
+          <h2 className="text-2xl md:text-3xl font-bold text-tinta mb-4">Guias de integração</h2>
+          <ul className="space-y-2 text-acao">
             <li><Link href="/blog/api-imagens-produtos-ean" className="hover:underline">API de imagens de produtos por EAN: guia de integração com exemplos</Link></li>
             <li><Link href="/blog/consultar-produto-codigo-de-barras-api" className="hover:underline">Como consultar produto pelo código de barras via API</Link></li>
             <li><Link href="/blog/cadastro-automatico-produtos-erp-ean" className="hover:underline">Cadastro automático de produtos no ERP e PDV pelo EAN</Link></li>
@@ -398,21 +396,21 @@ export default async function ApiEanPage() {
         </section>
 
         {/* FAQ */}
-        <section className="border-t border-slate-800 pt-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Perguntas frequentes sobre a API</h2>
+        <section className="border-t border-linha pt-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-tinta mb-6">Perguntas frequentes sobre a API</h2>
           <div className="space-y-6">
             {faqs.map((faq) => (
               <div key={faq.question}>
-                <h3 className="text-lg font-semibold text-white">{faq.question}</h3>
-                <p className="mt-2 text-slate-300 leading-relaxed">{faq.answer}</p>
+                <h3 className="text-lg font-semibold text-tinta">{faq.question}</h3>
+                <p className="mt-2 text-tinta-2 leading-relaxed">{faq.answer}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="rounded-xl border border-cyan-500/30 bg-cyan-500/5 p-8 text-center">
-          <h2 className="text-2xl font-bold text-white">Comece a integrar hoje</h2>
-          <p className="mt-3 text-slate-300">Crie a conta, gere sua chave e faça a primeira chamada em minutos.</p>
+        <section className="rounded-xl border border-acao bg-acao-suave p-8 text-center">
+          <h2 className="text-2xl font-bold text-tinta">Comece a integrar hoje</h2>
+          <p className="mt-3 text-tinta-2">Crie a conta, gere sua chave e faça a primeira chamada em minutos.</p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
             <a href={apiSignupUrl} className="btn-primary inline-block">Criar conta grátis</a>
             <a href={apiDocsUrl} className="btn-secondary inline-block">Documentação</a>

@@ -2,60 +2,95 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Mundo: etiqueta de gôndola e cupom de caixa. Ver DESIGN.md. */
+:root {
+  --fundo: #edf0f4;
+  --superficie: #fcfdfe;
+  --rebaixo: #e4e9f0;
+  --tinta: #0b1a42;
+  --tinta-2: #3a4766;
+  --tinta-3: #55617d;
+  --linha: #d3dae5;
+  --linha-forte: #8793ab;
+  --acao: #1747c9;
+  --acao-forte: #10359b;
+  --acao-suave: #e2e9fb;
+  --acao-texto: #ffffff;
+  --ok: #0b6b40;
+  --ok-suave: #ddf0e5;
+  --alerta: #854d0b;
+  --alerta-suave: #f8ecd6;
+  --erro: #a8242b;
+  --erro-suave: #f9e3e3;
+  --foco: #1747c9;
+  color-scheme: light;
+}
+
+/* Tema escuro: padrão do site. O claro fica salvo em localStorage ('tema' = 'claro'). */
+:root[data-theme='dark'] {
+  --fundo: #0a1024;
+  --superficie: #121a33;
+  --rebaixo: #1b2543;
+  --tinta: #eef2fb;
+  --tinta-2: #bcc7df;
+  --tinta-3: #98a5c2;
+  --linha: #27335a;
+  --linha-forte: #5b6a94;
+  --acao: #8fb0ff;
+  --acao-forte: #b3caff;
+  --acao-suave: #1c2b5a;
+  --acao-texto: #0a1024;
+  --ok: #6fd3a0;
+  --ok-suave: #12352f;
+  --alerta: #eebd72;
+  --alerta-suave: #382c1c;
+  --erro: #f59a9a;
+  --erro-suave: #3c1d2b;
+  --foco: #8fb0ff;
+  color-scheme: dark;
+}
+
 @layer base {
-  :root {
-    --background: 15 23 42;
-    --foreground: 241 245 249;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    @apply bg-slate-950 text-slate-100 antialiased;
-  }
-
-  * {
-    @apply box-border;
-  }
+  html { scroll-padding-top: 80px; }
+  body { @apply bg-fundo text-tinta font-sans text-base antialiased; }
+  h1, h2, h3 { letter-spacing: -0.022em; text-wrap: balance; }
+  h1 { letter-spacing: -0.032em; }
+  p { text-wrap: pretty; }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  :focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+  ::selection { background: var(--acao-suave); color: var(--tinta); }
 }
 
 @layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-500 
-           text-white font-semibold rounded-xl transition-all duration-200 
-           disabled:opacity-50 disabled:cursor-not-allowed
-           focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-950;
-  }
-
+  .btn-primary,
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-slate-800 hover:bg-slate-700
-           text-slate-100 font-semibold rounded-xl border border-slate-700 transition-all duration-200
-           disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-2 font-semibold rounded-lg disabled:opacity-50 disabled:cursor-not-allowed;
+    transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+  }
+  .btn-primary { @apply bg-acao text-acao-texto hover:bg-acao-forte; }
+  .btn-secondary { @apply bg-superficie text-tinta border border-linha-forte hover:border-tinta; }
+  .card { @apply bg-superficie border border-linha rounded-2xl p-4 sm:p-6; }
+  .input-field { @apply w-full min-h-[48px] bg-superficie border border-linha-forte text-tinta text-base rounded-lg px-4 py-2 placeholder:text-tinta-3; }
+  .rotulo { @apply text-xs font-semibold uppercase text-acao; letter-spacing: 0.06em; }
+  .num { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .link { @apply text-acao underline underline-offset-4 hover:text-acao-forte; }
+
+  /* Código de barras do topo da etiqueta: só decoração, desenhado em CSS. */
+  .barras {
+    height: 24px;
+    background: repeating-linear-gradient(90deg, var(--tinta) 0 2px, transparent 2px 4px, var(--tinta) 4px 5px, transparent 5px 9px, var(--tinta) 9px 13px, transparent 13px 15px, var(--tinta) 15px 16px, transparent 16px 19px, var(--tinta) 19px 22px, transparent 22px 27px);
   }
 
-  .card {
-    @apply bg-slate-900 border border-slate-800 rounded-2xl p-6;
+  /* Cupom: borda de baixo serrilhada, como papel destacado da bobina. */
+  .cupom {
+    @apply bg-superficie px-4 pt-6 pb-8 sm:px-6;
+    -webkit-mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50% / 16px 100%;
+    mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50% / 16px 100%;
   }
-
-  .input-field {
-    @apply w-full bg-slate-800 border border-slate-700 text-slate-100 rounded-xl px-4 py-3
-           placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500
-           focus:border-transparent transition-all duration-200;
-  }
-
-  .stat-card {
-    @apply flex flex-col items-center justify-center p-4 rounded-xl border text-center;
-  }
+  .picote { border-top: 1px dashed var(--linha-forte); }
 }
 
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent;
-  }
-
-  .glow-blue {
-    box-shadow: 0 0 40px rgba(59, 130, 246, 0.15);
-  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

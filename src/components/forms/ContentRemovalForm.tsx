@@ -47,22 +47,22 @@ export function ContentRemovalForm() {
 
   if (status.kind === 'sent') {
     return (
-      <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-6" role="status">
-        <CheckCircle2 className="h-6 w-6 text-emerald-400" />
-        <h2 className="mt-3 text-xl font-bold text-white">Pedido recebido</h2>
-        <p className="mt-2 text-slate-300">
-          Protocolo <span className="font-mono text-white">{status.requestId}</span>. Enviamos uma confirmação para o seu
+      <div className="rounded-xl border border-ok bg-ok-suave p-6" role="status">
+        <CheckCircle2 className="h-6 w-6 text-ok" />
+        <h2 className="mt-3 text-xl font-bold text-tinta">Pedido recebido</h2>
+        <p className="mt-2 text-tinta-2">
+          Protocolo <span className="font-mono text-tinta">{status.requestId}</span>. Enviamos uma confirmação para o seu
           e-mail e vamos responder em até 2 dias úteis.
         </p>
       </div>
     );
   }
 
-  const label = 'block text-sm font-semibold text-white';
+  const label = 'block text-sm font-semibold text-tinta';
   const field = 'input-field mt-2';
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 rounded-xl border border-slate-700 bg-slate-900/60 p-5 md:p-6">
+    <form onSubmit={handleSubmit} className="space-y-5 rounded-xl border border-linha-forte bg-superficie p-5 md:p-6">
       <div className="grid gap-5 md:grid-cols-2">
         <div>
           <label htmlFor="cr-name" className={label}>Nome *</label>
@@ -115,7 +115,7 @@ export function ContentRemovalForm() {
         <input id="cr-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <label className="flex items-start gap-3 text-sm text-slate-300">
+      <label className="flex items-start gap-3 text-sm text-tinta-2">
         <input type="checkbox" name="goodFaith" required className="mt-1 h-4 w-4 accent-cyan-500" />
         <span>
           Declaro, de boa-fé, que sou titular dos direitos sobre o conteúdo indicado ou estou autorizado a agir em nome

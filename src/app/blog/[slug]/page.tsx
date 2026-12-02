@@ -92,7 +92,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
     .filter((relatedPost): relatedPost is NonNullable<typeof relatedPost> => Boolean(relatedPost));
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-fundo">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getArticleSchema(post)) }}
@@ -109,18 +109,18 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
       )}
 
       <article className="max-w-3xl mx-auto px-4 py-16 md:py-20">
-        <Link href="/blog" className="text-sm font-semibold text-cyan-300 hover:text-cyan-200">
+        <Link href="/blog" className="text-sm font-semibold text-acao hover:text-acao">
           Blog
         </Link>
         <div className="mt-6">
-          <span className="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-300 rounded-full text-xs font-semibold mb-4">
+          <span className="inline-block px-3 py-1 bg-acao-suave text-acao rounded-full text-xs font-semibold mb-4">
             {post.tag}
           </span>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-tinta">
             {post.title}
           </h1>
-          <p className="mt-5 text-lg text-slate-300 leading-relaxed">{post.description}</p>
-          <p className="mt-4 text-sm text-slate-400">
+          <p className="mt-5 text-lg text-tinta-2 leading-relaxed">{post.description}</p>
+          <p className="mt-4 text-sm text-tinta-3">
             Publicado em {new Date(`${post.publishedAt}T00:00:00`).toLocaleDateString('pt-BR')} · {post.readTime}
           </p>
         </div>
@@ -128,21 +128,21 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="mt-12 space-y-10">
           {post.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="text-2xl font-bold text-white mb-4">{section.heading}</h2>
+              <h2 className="text-2xl font-bold text-tinta mb-4">{section.heading}</h2>
               <div className="space-y-4">
                 {section.body.map((block, index) =>
                   typeof block === 'string' ? (
-                    <p key={block} className="text-slate-300 leading-relaxed">
+                    <p key={block} className="text-tinta-2 leading-relaxed">
                       {block}
                     </p>
                   ) : (
-                    <figure key={`code-${index}`} className="rounded-lg border border-slate-700 bg-slate-900">
+                    <figure key={`code-${index}`} className="rounded-lg border border-linha-forte bg-superficie">
                       {block.label && (
-                        <figcaption className="border-b border-slate-700 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                        <figcaption className="border-b border-linha-forte px-4 py-2 text-xs font-semibold uppercase tracking-wide text-tinta-3">
                           {block.label}
                         </figcaption>
                       )}
-                      <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-cyan-100">
+                      <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-acao">
                         <code>{block.code}</code>
                       </pre>
                     </figure>
@@ -154,13 +154,13 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         </div>
 
         {post.faqs?.length && (
-          <section className="mt-12 border-t border-slate-800 pt-8">
-            <h2 className="text-2xl font-bold text-white mb-6">Perguntas frequentes</h2>
+          <section className="mt-12 border-t border-linha pt-8">
+            <h2 className="text-2xl font-bold text-tinta mb-6">Perguntas frequentes</h2>
             <div className="space-y-5">
               {post.faqs.map((faq) => (
                 <div key={faq.question}>
-                  <h3 className="text-lg font-semibold text-white">{faq.question}</h3>
-                  <p className="mt-2 text-slate-300 leading-relaxed">{faq.answer}</p>
+                  <h3 className="text-lg font-semibold text-tinta">{faq.question}</h3>
+                  <p className="mt-2 text-tinta-2 leading-relaxed">{faq.answer}</p>
                 </div>
               ))}
             </div>
@@ -168,29 +168,29 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
         )}
 
         {relatedPosts?.length && (
-          <section className="mt-12 border-t border-slate-800 pt-8">
-            <h2 className="text-2xl font-bold text-white mb-6">Continue lendo</h2>
+          <section className="mt-12 border-t border-linha pt-8">
+            <h2 className="text-2xl font-bold text-tinta mb-6">Continue lendo</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {relatedPosts.map((relatedPost) => (
                 <Link
                   key={relatedPost.slug}
                   href={`/blog/${relatedPost.slug}`}
-                  className="block rounded-lg border border-slate-700 bg-slate-900/50 p-5 transition-colors hover:border-cyan-500/60"
+                  className="block rounded-lg border border-linha-forte bg-superficie p-5 transition-colors hover:border-acao"
                 >
-                  <span className="text-xs font-semibold uppercase tracking-wide text-cyan-300">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-acao">
                     {relatedPost.tag}
                   </span>
-                  <h3 className="mt-2 font-semibold text-white">{relatedPost.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">{relatedPost.description}</p>
+                  <h3 className="mt-2 font-semibold text-tinta">{relatedPost.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-tinta-3">{relatedPost.description}</p>
                 </Link>
               ))}
             </div>
           </section>
         )}
 
-        <section className="mt-12 border-t border-slate-800 pt-8">
-          <h2 className="text-2xl font-bold text-white mb-3">{cta.title}</h2>
-          <p className="text-slate-300 mb-6">{cta.text}</p>
+        <section className="mt-12 border-t border-linha pt-8">
+          <h2 className="text-2xl font-bold text-tinta mb-3">{cta.title}</h2>
+          <p className="text-tinta-2 mb-6">{cta.text}</p>
           <Link href={cta.href} className="btn-primary inline-block">
             {cta.label}
           </Link>

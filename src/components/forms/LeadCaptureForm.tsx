@@ -11,14 +11,14 @@ interface LeadCaptureFormProps {
   isLoading: boolean;
 }
 
-export function LeadCaptureForm({ stats, onSubmit, onBack, isLoading }: LeadCaptureFormProps) {
+export function LeadCaptureForm({ onSubmit, onBack, isLoading }: LeadCaptureFormProps) {
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [emailError, setEmailError] = useState('');
 
   function validateEmail(value: string): boolean {
     const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-    setEmailError(valid ? '' : 'Informe um e-mail valido');
+    setEmailError(valid ? '' : 'Informe um e-mail válido');
     return valid;
   }
 
@@ -30,36 +30,24 @@ export function LeadCaptureForm({ stats, onSubmit, onBack, isLoading }: LeadCapt
 
   return (
     <form onSubmit={handleSubmit} className="card space-y-5">
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 rounded-full bg-green-500/10 px-3 py-1 text-sm font-medium text-green-300">
-          <Eye className="h-4 w-4" />
+      <div>
+        <p className="rotulo flex items-center gap-2">
+          <Eye className="h-4 w-4" aria-hidden="true" />
           Resultado pronto
-        </div>
-        <h2 className="text-2xl font-bold text-white">Falta pouco! <br />Digite seu e-mail para ver o resultado</h2>
-       {/* <p className="text-slate-400">
-          Encontramos a disponibilidade para {stats.totalValid} EANs. Envie seu e-mail para liberar o resumo completo.
-        </p>*/}
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
-        {/* <div className="rounded-xl bg-slate-800/50 p-4">
-          <p className="text-sm text-slate-400">EANs analisados</p>
-          <p className="text-2xl font-bold text-white">{stats.totalValid}</p>
-        </div> */}
-        <div className="rounded-xl bg-slate-800/50 p-4">
-          <p className="text-sm text-slate-400">Status</p>
-          <p className="text-lg font-semibold text-cyan-300">Pronto</p>
-        </div>
+        </p>
+        <h2 className="mt-2 text-2xl font-bold">Falta pouco! Digite seu e-mail para ver o resultado.</h2>
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-slate-300">
-          E-mail <span className="text-red-400">*</span>
+        <label htmlFor="lead-email" className="mb-1.5 block text-sm font-medium text-tinta-2">
+          E-mail <span className="text-erro">*</span>
         </label>
         <div className="relative">
-          <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-tinta-3" />
           <input
             type="email"
+            id="lead-email"
+            autoComplete="email"
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
@@ -72,17 +60,19 @@ export function LeadCaptureForm({ stats, onSubmit, onBack, isLoading }: LeadCapt
             className="input-field pl-10"
           />
         </div>
-        {emailError && <p className="mt-1 text-xs text-red-400">{emailError}</p>}
+        {emailError && <p className="mt-1 text-sm text-erro">{emailError}</p>}
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-slate-300">
-          Nome <span className="font-normal text-slate-500">(opcional)</span>
+        <label htmlFor="lead-nome" className="mb-1.5 block text-sm font-medium text-tinta-2">
+          Nome <span className="font-normal text-tinta-3">(opcional)</span>
         </label>
         <div className="relative">
-          <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+          <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-tinta-3" />
           <input
             type="text"
+            id="lead-nome"
+            autoComplete="name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Seu nome"
@@ -93,12 +83,12 @@ export function LeadCaptureForm({ stats, onSubmit, onBack, isLoading }: LeadCapt
         </div>
       </div>
 
-      <div className="flex items-start gap-2 rounded-xl bg-slate-800/30 p-3 text-xs text-slate-500">
-        <Lock className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-green-400" />
+      <div className="flex items-start gap-2 rounded-xl bg-rebaixo p-3 text-sm text-tinta-3">
+        <Lock className="mt-0.5 h-3.5 w-3.5 flex-shrink-0 text-ok" />
         <span>Usamos seu e-mail só para enviar o resultado e informações desta consulta. Sem spam, e você pode sair quando quiser.</span>
       </div>
 
-      <div className="flex gap-3 pt-1">
+      <div className="flex flex-col-reverse gap-2 sm:flex-row pt-1">
         <button type="button" onClick={onBack} disabled={isLoading} className="btn-secondary">
           <ArrowLeft className="h-4 w-4" />
           Voltar
@@ -106,7 +96,7 @@ export function LeadCaptureForm({ stats, onSubmit, onBack, isLoading }: LeadCapt
         <button type="submit" disabled={!email || !!emailError || isLoading} className="btn-primary flex-1 py-4">
           {isLoading ? (
             <>
-              <span className="h-5 w-5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+              <span className="h-5 w-5 rounded-full border-2 border-linha-forte border-t-transparent animate-spin" />
               Liberando...
             </>
           ) : (

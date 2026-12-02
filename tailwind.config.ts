@@ -1,45 +1,34 @@
 import type { Config } from 'tailwindcss';
 
+// Cores por papel: os valores ficam em src/app/globals.css (claro em :root, escuro em data-theme=dark).
+const papeis = [
+  'fundo', 'superficie', 'rebaixo', 'tinta', 'tinta-2', 'tinta-3', 'linha', 'linha-forte',
+  'acao', 'acao-forte', 'acao-suave', 'acao-texto',
+  'ok', 'ok-suave', 'alerta', 'alerta-suave', 'erro', 'erro-suave', 'foco',
+];
+
 const config: Config = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./src/components/**/*.{ts,tsx}', './src/app/**/*.{ts,tsx}'],
   theme: {
+    // Escala 1,25 a partir de 16px (15 = leitura compacta, 13 = rótulo)
+    fontSize: {
+      xs: ['13px', '1.5'],
+      sm: ['15px', '1.55'],
+      base: ['16px', '1.6'],
+      lg: ['20px', '1.45'],
+      xl: ['20px', '1.35'],
+      '2xl': ['25px', '1.25'],
+      '3xl': ['31px', '1.2'],
+      '4xl': ['39px', '1.1'],
+      '5xl': ['49px', '1.05'],
+      '6xl': ['61px', '1'],
+    },
     extend: {
-      colors: {
-        brand: {
-          50:  '#eff6ff',
-          100: '#dbeafe',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          900: '#1e3a8a',
-        },
-        dark: {
-          900: '#0f172a',
-          800: '#1e293b',
-          700: '#334155',
-        },
-      },
+      colors: Object.fromEntries(papeis.map((papel) => [papel, `var(--${papel})`])),
+      borderRadius: { lg: '8px', xl: '8px', '2xl': '12px' },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-      },
-      animation: {
-        'fade-in': 'fadeIn 0.3s ease-in-out',
-        'slide-up': 'slideUp 0.4s ease-out',
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
+        sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-plex-mono)', 'ui-monospace', 'monospace'],
       },
     },
   },

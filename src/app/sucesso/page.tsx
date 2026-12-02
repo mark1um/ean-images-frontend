@@ -17,8 +17,8 @@ function PageLoading() {
   return (
     <div className="max-w-md w-full mx-auto text-center">
       <div className="card py-12">
-        <div className="w-12 h-12 mx-auto mb-4 rounded-full border-4 border-blue-900 border-t-blue-500 animate-spin" />
-        <p className="text-slate-300 font-medium">Carregando seu pedido...</p>
+        <div className="w-12 h-12 mx-auto mb-4 rounded-full border-4 border-acao border-t-transparent animate-spin" />
+        <p className="text-tinta-2 font-medium">Carregando seu pedido...</p>
       </div>
     </div>
   );
@@ -166,7 +166,7 @@ function SucessoInner() {
 
 export default function SucessoPage() {
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-fundo flex items-center justify-center px-4 py-8">
       <Suspense fallback={<PageLoading />}>
         <SucessoInner />
       </Suspense>

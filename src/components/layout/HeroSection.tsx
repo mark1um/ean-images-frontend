@@ -1,61 +1,30 @@
-import { cn } from '@/lib/utils';
-import { Sparkles, ShieldCheck, Mail } from 'lucide-react';
-
 interface HeroSectionProps {
   compact?: boolean;
 }
 
+/** Texto de abertura. O formulário entra ao lado (desktop) ou logo abaixo (celular). */
 export function HeroSection({ compact = false }: HeroSectionProps) {
+  if (compact) {
+    return (
+      <h1 className="text-lg font-bold text-tinta-2">
+        Baixe Imagens de Produtos pelo Código EAN Instantaneamente
+      </h1>
+    );
+  }
+
   return (
-    <section
-      className={cn(
-        'relative overflow-hidden transition-all duration-500',
-        compact ? 'py-8' : 'py-16 md:py-20'
-      )}
-    >
-      <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 pointer-events-none" />
-      <div className="absolute top-8 left-1/2 -translate-x-1/2 w-[540px] h-[240px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="relative max-w-4xl mx-auto px-4 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-900/70 border border-slate-700 rounded-full text-cyan-300 text-sm font-medium mb-6">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Banco de Imagens de Produtos por EAN</span>
-        </div>
-
-        <h1
-          className={cn(
-            'font-bold tracking-tight text-white transition-all duration-500',
-            compact ? 'text-2xl md:text-3xl' : 'text-4xl md:text-5xl'
-          )}
-        >
-          Baixe Imagens de Produtos pelo Código EAN Instantaneamente
-        </h1>
-
-        {!compact && (
-          <>
-            <p className="mt-5 text-base md:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed text-center">
-              Consulte seus EANs em segundos e veja quais imagens temos antes de pagar. Perfeito para
-              marketplaces, e-commerces e empresas que precisam de imagens de alta qualidade. Sem criar conta,
-              sem contrato: pague por PIX e receba o ZIP no seu e-mail em poucos minutos.
-            </p>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-3 text-sm">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-900/80 border border-slate-700 rounded-full text-slate-300">
-                <Sparkles className="w-4 h-4 text-cyan-300" />
-                <span>Busca por EAN Instantânea</span>
-              </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-900/80 border border-slate-700 rounded-full text-slate-300">
-                <ShieldCheck className="w-4 h-4 text-emerald-300" />
-                <span>Pagamento seguro via PIX</span>
-              </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-900/80 border border-slate-700 rounded-full text-slate-300">
-                <Mail className="w-4 h-4 text-blue-300" />
-                <span>Entrega por e-mail em minutos</span>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
-    </section>
+    <div>
+      <p className="rotulo hidden sm:block">Banco de imagens de produtos por EAN</p>
+      <h1 className="text-2xl font-bold sm:mt-4 sm:text-3xl lg:text-5xl">
+        Baixe Imagens de Produtos pelo Código EAN Instantaneamente<span className="text-acao">.</span>
+      </h1>
+      <p className="mt-2 text-sm text-tinta-2 sm:mt-4 sm:text-base lg:text-lg">
+        Veja quais imagens temos antes de pagar. Sem criar conta, sem contrato.
+      </p>
+      <p className="mt-4 hidden text-sm text-tinta-2 lg:block">
+        Para marketplaces, e-commerces e empresas com muitos produtos: pague por PIX e receba o ZIP no seu
+        e-mail em poucos minutos.
+      </p>
+    </div>
   );
 }

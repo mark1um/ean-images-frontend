@@ -30,24 +30,22 @@ const sections = [
 
 export default function PoliticaDePrivacidadePage() {
   return (
-    <div className="min-h-screen bg-slate-950">
-      <section className="relative overflow-hidden border-b border-slate-800 py-16 md:py-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 pointer-events-none" />
-        <div className="absolute top-8 left-1/2 h-[240px] w-[540px] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-fundo">
+      <section className="relative overflow-hidden border-b border-linha py-16 md:py-20">
         <div className="relative mx-auto max-w-4xl px-4 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300">Privacidade e dados</p>
-          <h1 className="mb-4 text-4xl font-bold tracking-tight text-white md:text-5xl">Politica de Privacidade</h1>
-          <p className="mx-auto max-w-2xl text-base text-slate-300 md:text-lg">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-acao">Privacidade e dados</p>
+          <h1 className="mb-4 text-4xl font-bold tracking-tight text-tinta md:text-5xl">Politica de Privacidade</h1>
+          <p className="mx-auto max-w-2xl text-base text-tinta-2 md:text-lg">
             Como a {siteName} trata dados pessoais de usuarios, clientes e visitantes.
           </p>
-          <p className="mt-4 text-sm text-slate-500">Ultima atualizacao: 21 de setembro de 2026.</p>
+          <p className="mt-4 text-sm text-tinta-3">Ultima atualizacao: 21 de setembro de 2026.</p>
         </div>
       </section>
 
       <section className="mx-auto max-w-4xl px-4 py-12 md:py-16">
-        <div className="mb-8 rounded-lg border border-slate-700 bg-slate-900/50 p-5 text-sm leading-relaxed text-slate-300">
+        <div className="mb-8 rounded-lg border border-linha-forte bg-superficie p-5 text-sm leading-relaxed text-tinta-2">
           Esta politica deve ser lida junto com os{' '}
-          <Link href="/termos-de-uso" className="font-semibold text-cyan-300 hover:text-cyan-200">
+          <Link href="/termos-de-uso" className="font-semibold text-acao hover:text-acao">
             Termos de Uso
           </Link>
           . Para exercer direitos ou tirar duvidas, entre em contato pelo e-mail {SUPPORT_CONFIG.email}.
@@ -55,9 +53,9 @@ export default function PoliticaDePrivacidadePage() {
 
         <div className="space-y-8">
           {sections.map(([title, content]) => (
-            <section key={title} className="border-b border-slate-800 pb-8 last:border-b-0">
-              <h2 className="mb-4 text-2xl font-bold text-white">{title}</h2>
-              <p className="leading-relaxed text-slate-300">{content}</p>
+            <section key={title} className="border-b border-linha pb-8 last:border-b-0">
+              <h2 className="mb-4 text-2xl font-bold text-tinta">{title}</h2>
+              <p className="leading-relaxed text-tinta-2">{content}</p>
             </section>
           ))}
         </div>

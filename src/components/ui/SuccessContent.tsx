@@ -14,49 +14,49 @@ export function SuccessContent({ status, orderId }: SuccessContentProps) {
       <div className="card py-10 space-y-6">
         {/* Ícone de sucesso */}
         <div className="flex justify-center">
-          <div className="w-20 h-20 rounded-full bg-green-600/20 border-2 border-green-500/30 flex items-center justify-center">
-            <CheckCircle className="w-10 h-10 text-green-400" />
+          <div className="w-20 h-20 rounded-full bg-ok-suave border-2 border-ok flex items-center justify-center">
+            <CheckCircle className="w-10 h-10 text-ok" />
           </div>
         </div>
 
         {/* Título */}
         <div>
-          <h1 className="text-2xl font-bold text-white mb-2">
+          <h1 className="text-2xl font-bold text-tinta mb-2">
             Imagens enviadas!
           </h1>
-          <p className="text-slate-400">
+          <p className="text-tinta-3">
             Verifique sua caixa de entrada. O e-mail com o link de download foi enviado.
           </p>
         </div>
 
         {/* Detalhes */}
         <div className="space-y-3 text-left">
-          <div className="flex items-center gap-3 p-3 bg-slate-800/50 rounded-xl">
-            <Package className="w-5 h-5 text-blue-400 flex-shrink-0" />
+          <div className="flex items-center gap-3 p-3 bg-rebaixo rounded-xl">
+            <Package className="w-5 h-5 text-acao flex-shrink-0" />
             <div>
-              <p className="text-sm font-medium text-white">
+              <p className="text-sm font-medium text-tinta">
                 {formatNumber(status.totalFound)} imagens em ZIP
               </p>
-              <p className="text-xs text-slate-500">Arquivo comprimido pronto para download</p>
+              <p className="text-sm text-tinta-3">Arquivo comprimido pronto para download</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 p-3 bg-slate-800/50 rounded-xl">
-            <Mail className="w-5 h-5 text-green-400 flex-shrink-0" />
+          <div className="flex items-center gap-3 p-3 bg-rebaixo rounded-xl">
+            <Mail className="w-5 h-5 text-ok flex-shrink-0" />
             <div>
-              <p className="text-sm font-medium text-white">E-mail enviado</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm font-medium text-tinta">E-mail enviado</p>
+              <p className="text-sm text-tinta-3">
                 {status.sentAt ? `Enviado em ${formatDate(status.sentAt)}` : 'Verifique sua caixa de entrada'}
               </p>
             </div>
           </div>
 
           {status.zipExpiresAt && (
-            <div className="flex items-center gap-3 p-3 bg-yellow-950/30 border border-yellow-800/30 rounded-xl">
-              <Clock className="w-5 h-5 text-yellow-400 flex-shrink-0" />
+            <div className="flex items-center gap-3 p-3 bg-alerta-suave border border-alerta rounded-xl">
+              <Clock className="w-5 h-5 text-alerta flex-shrink-0" />
               <div>
-                <p className="text-sm font-medium text-yellow-300">Link com validade</p>
-                <p className="text-xs text-yellow-600">
+                <p className="text-sm font-medium text-alerta">Link com validade</p>
+                <p className="text-sm text-alerta">
                   Expira em {formatDate(status.zipExpiresAt)}
                 </p>
               </div>
@@ -65,9 +65,9 @@ export function SuccessContent({ status, orderId }: SuccessContentProps) {
         </div>
 
         {/* Instruções */}
-        <div className="text-left p-4 bg-slate-800/30 rounded-xl">
-          <h3 className="text-sm font-semibold text-white mb-2">Como usar:</h3>
-          <ol className="space-y-1.5 text-xs text-slate-400 list-decimal list-inside">
+        <div className="text-left p-4 bg-rebaixo rounded-xl">
+          <h3 className="text-sm font-semibold text-tinta mb-2">Como usar:</h3>
+          <ol className="space-y-1.5 text-sm text-tinta-3 list-decimal list-inside">
             <li>Abra o e-mail que enviamos</li>
             <li>Clique no botão &quot;Baixar Imagens&quot;</li>
             <li>Extraia o arquivo ZIP no seu computador</li>
@@ -76,7 +76,7 @@ export function SuccessContent({ status, orderId }: SuccessContentProps) {
         </div>
 
         {/* Pedido ID */}
-        <p className="text-xs text-slate-600">
+        <p className="text-sm text-tinta-3">
           Pedido #{orderId.slice(0, 8).toUpperCase()}
         </p>
 

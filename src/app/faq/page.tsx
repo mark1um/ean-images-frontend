@@ -103,29 +103,29 @@ function FAQAccordion() {
       {faqItems.map((item) => (
         <div
           key={item.id}
-          className="border border-slate-700 rounded-lg overflow-hidden hover:border-slate-600 transition-colors"
+          className="border border-linha-forte rounded-lg overflow-hidden hover:border-linha-forte transition-colors"
         >
           <button
             onClick={() => setExpandedId(expandedId === item.id ? null : item.id)}
-            className="w-full px-6 py-4 flex items-center justify-between bg-slate-900/50 hover:bg-slate-900/80 transition-colors text-left"
+            className="w-full px-6 py-4 flex items-center justify-between bg-superficie hover:bg-superficie transition-colors text-left"
           >
-            <h3 className="font-semibold text-white text-base">{item.question}</h3>
+            <h3 className="font-semibold text-tinta text-base">{item.question}</h3>
             {expandedId === item.id ? (
-              <ChevronUp className="w-5 h-5 text-cyan-400 flex-shrink-0 ml-4" />
+              <ChevronUp className="w-5 h-5 text-acao flex-shrink-0 ml-4" />
             ) : (
-              <ChevronDown className="w-5 h-5 text-slate-400 flex-shrink-0 ml-4" />
+              <ChevronDown className="w-5 h-5 text-tinta-3 flex-shrink-0 ml-4" />
             )}
           </button>
 
           {expandedId === item.id && (
-            <div className="px-6 py-4 bg-slate-950 border-t border-slate-700">
-              <p className="text-slate-300 leading-relaxed">{item.answer}</p>
+            <div className="px-6 py-4 bg-fundo border-t border-linha-forte">
+              <p className="text-tinta-2 leading-relaxed">{item.answer}</p>
               {item.keywords && (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {item.keywords.map((keyword) => (
                     <span
                       key={keyword}
-                      className="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded"
+                      className="text-xs px-2 py-1 bg-rebaixo text-tinta-2 rounded"
                     >
                       {keyword}
                     </span>
@@ -156,7 +156,7 @@ export default function FAQPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-fundo">
       {/* Schema JSON-LD */}
       <script
         type="application/ld+json"
@@ -164,15 +164,13 @@ export default function FAQPage() {
       />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-16 md:py-20 border-b border-slate-800">
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 pointer-events-none" />
-        <div className="absolute top-8 left-1/2 -translate-x-1/2 w-[540px] h-[240px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+      <section className="relative overflow-hidden py-16 md:py-20 border-b border-linha">
 
         <div className="relative max-w-4xl mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-tinta mb-4">
             Perguntas Frequentes — FAQ EAN Images
           </h1>
-          <p className="text-base md:text-lg text-slate-300 max-w-2xl mx-auto">
+          <p className="text-base md:text-lg text-tinta-2 max-w-2xl mx-auto">
             Encontre respostas sobre como baixar imagens de produtos pelo código EAN, preços, 
             pagamentos e tudo mais que você precisa saber.
           </p>
@@ -185,17 +183,17 @@ export default function FAQPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="border-t border-slate-800 bg-slate-900/50 py-12 md:py-16">
+      <section className="border-t border-linha bg-superficie py-12 md:py-16">
         <div className="max-w-2xl mx-auto px-4 text-center">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+          <h2 className="text-2xl md:text-3xl font-bold text-tinta mb-4">
             Pronto para começar a buscar imagens por EAN?
           </h2>
-          <p className="text-slate-300 mb-8">
+          <p className="text-tinta-2 mb-8">
             Sem criar conta, sem assinatura. Apenas busque, pague o que usar e receba por e-mail.
           </p>
           <a
             href="/"
-            className="inline-block px-8 py-3 bg-cyan-500 hover:bg-cyan-600 text-slate-950 font-semibold rounded-lg transition-colors"
+            className="inline-block px-8 py-3 bg-acao hover:bg-acao-forte text-acao-texto font-semibold rounded-lg transition-colors"
           >
             Ir para Banco de Imagens EAN
           </a>

@@ -16,14 +16,14 @@ export function PaymentExpiredCard({ status, onRepay, isRepaying }: PaymentExpir
     <div className="max-w-md w-full mx-auto text-center">
       <div className="card py-10 space-y-5">
         <div className="flex justify-center">
-          <div className="w-16 h-16 rounded-full bg-yellow-600/20 border-2 border-yellow-500/30 flex items-center justify-center">
-            <Clock3 className="w-8 h-8 text-yellow-400" />
+          <div className="w-16 h-16 rounded-full bg-alerta-suave border-2 border-alerta flex items-center justify-center">
+            <Clock3 className="w-8 h-8 text-alerta" />
           </div>
         </div>
 
         <div>
-          <h2 className="text-xl font-bold text-white mb-2">O PIX expirou</h2>
-          <p className="text-slate-400 text-sm">
+          <h2 className="text-xl font-bold text-tinta mb-2">O PIX expirou</h2>
+          <p className="text-tinta-3 text-sm">
             Seu pedido continua reservado: {formatNumber(status.totalFound)} imagens por{' '}
             {formatCurrency(status.totalPrice)}. Gere um novo PIX para concluir, sem precisar refazer a consulta.
           </p>
@@ -43,7 +43,7 @@ export function PaymentExpiredCard({ status, onRepay, isRepaying }: PaymentExpir
           Fazer nova consulta
         </Link>
 
-        <p className="text-xs text-slate-600">Pedido #{status.orderId.slice(0, 8).toUpperCase()}</p>
+        <p className="text-sm text-tinta-3">Pedido #{status.orderId.slice(0, 8).toUpperCase()}</p>
       </div>
     </div>
   );

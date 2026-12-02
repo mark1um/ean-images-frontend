@@ -63,38 +63,38 @@ export function PixPaymentCard({ pix, orderId, total, onRepay, isRepaying }: Pix
     <div className="max-w-md w-full mx-auto text-center">
       <div className="card py-8 space-y-5">
         <div className="flex justify-center">
-          <div className="w-16 h-16 rounded-full bg-blue-600/20 border-2 border-blue-500/30 flex items-center justify-center">
-            <QrCode className="w-8 h-8 text-blue-400" />
+          <div className="w-16 h-16 rounded-full bg-acao-suave border-2 border-acao flex items-center justify-center">
+            <QrCode className="w-8 h-8 text-acao" />
           </div>
         </div>
 
         <div>
-          <h2 className="text-2xl font-bold text-white mb-2">
+          <h1 className="text-2xl font-bold text-tinta mb-2">
             Pague com PIX{total ? ` ${formatCurrency(total)}` : ''}
-          </h2>
-          <p className="text-slate-400 text-sm">
+          </h1>
+          <p className="text-tinta-3 text-sm">
             Escaneie o QR Code ou use o PIX Copia e Cola. Assim que o pagamento for confirmado,
             as imagens são enviadas automaticamente para o seu e-mail.
           </p>
         </div>
 
         {!isExpired && (
-          <div className="inline-flex items-center gap-2 rounded-full bg-slate-800/70 px-3 py-1.5 text-xs text-slate-300">
-            <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-rebaixo px-3 py-1.5 text-sm text-tinta-2">
+            <span className="h-2 w-2 rounded-full bg-alerta" />
             Aguardando pagamento… esta página atualiza sozinha
           </div>
         )}
 
         {qrImageSrc && !isExpired && (
           <div className="bg-white rounded-2xl p-4 mx-auto w-fit">
-            <img src={qrImageSrc} alt="QR Code PIX" className="w-56 h-56" />
+            <img src={qrImageSrc} alt="QR Code PIX" width={224} height={224} className="w-56 h-56" />
           </div>
         )}
 
         {pix.brCode && !isExpired && (
           <div className="space-y-2 text-left">
-            <p className="text-xs text-slate-400">PIX Copia e Cola:</p>
-            <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3 text-xs text-slate-300 break-all">
+            <p className="text-sm text-tinta-3">PIX Copia e Cola:</p>
+            <div className="rounded-xl border border-linha-forte bg-superficie p-3 text-sm text-tinta-2 break-all">
               {pix.brCode}
             </div>
             <button onClick={handleCopyPix} className="btn-primary w-full justify-center" type="button">
@@ -105,7 +105,7 @@ export function PixPaymentCard({ pix, orderId, total, onRepay, isRepaying }: Pix
         )}
 
         {expiresLabel && !isExpired && (
-          <div className="flex items-center justify-center gap-2 text-xs text-yellow-300 bg-yellow-950/30 border border-yellow-800/30 rounded-xl p-3">
+          <div className="flex items-center justify-center gap-2 text-sm text-alerta bg-alerta-suave border border-alerta rounded-xl p-3">
             <Clock3 className="w-4 h-4" />
             Válido até {expiresLabel}
           </div>
@@ -113,7 +113,7 @@ export function PixPaymentCard({ pix, orderId, total, onRepay, isRepaying }: Pix
 
         {isExpired && (
           <div className="space-y-3">
-            <p className="text-sm text-yellow-300">Este PIX expirou. Gere um novo para concluir o pedido.</p>
+            <p className="text-sm text-alerta">Este PIX expirou. Gere um novo para concluir o pedido.</p>
             <button
               type="button"
               onClick={onRepay}
@@ -126,7 +126,7 @@ export function PixPaymentCard({ pix, orderId, total, onRepay, isRepaying }: Pix
           </div>
         )}
 
-        <p className="text-xs text-slate-600">Pedido #{orderId.slice(0, 8).toUpperCase()}</p>
+        <p className="text-sm text-tinta-3">Pedido #{orderId.slice(0, 8).toUpperCase()}</p>
       </div>
     </div>
   );

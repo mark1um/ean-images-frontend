@@ -1,57 +1,62 @@
-import Image from 'next/image';
-import Link from 'next/link';
+import Link from "next/link";
+import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
+
+const links = [
+  ["/como-funciona", "Como funciona"],
+  ["/#pricing", "Preços"],
+  ["/api-ean", "API"],
+  ["/blog", "Blog"],
+  ["/faq", "FAQ"],
+];
 
 export function Header() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative flex-shrink-0">
-            <Image
-              src="/assets/logo-horizontal-semfundo.png"
-              alt="EAN Images - Banco de Imagens de Produtos"
-              width={180}
-              height={200}
-              className="object-contain group-hover:opacity-80 transition-opacity"
-              priority
-            />
-          </div>
+    <header className="fixed inset-x-0 top-0 z-30 border-b border-linha bg-superficie">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+        <Link href="/" className="flex min-h-[44px] items-center">
+          <Logo />
         </Link>
 
-        {/* Navigation */}
-        <nav className="flex items-center gap-6">
-          <Link
-            href="/como-funciona"
-            className="text-sm text-slate-300 hover:text-white transition-colors"
-          >
-            Como Funciona
-          </Link>
-          <Link
-            href="/faq"
-            className="text-sm text-slate-300 hover:text-white transition-colors"
-          >
-            FAQ
-          </Link>
-          <Link
-            href="/blog"
-            className="text-sm text-slate-300 hover:text-white transition-colors"
-          >
-            Blog
-          </Link>
-          <Link
-            href="/api-ean"
-            className="text-sm text-slate-300 hover:text-white transition-colors"
-          >
-            API
-          </Link>
-          <Link
-            href="/#pricing"
-            className="text-sm text-slate-300 hover:text-white transition-colors"
-          >
-            Preços
-          </Link>
+        <nav
+          aria-label="Principal"
+          className="hidden items-center gap-6 md:flex"
+        >
+          {links.map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              className="flex min-h-[44px] items-center text-sm text-tinta-2 hover:text-acao"
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
+
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+
+          {/* Celular: menu nativo. <a> recarrega a página e por isso fecha o menu ao navegar. */}
+          <details className="relative md:hidden">
+            <summary className="flex min-h-[44px] items-center px-2 text-sm font-semibold">
+              Menu
+            </summary>
+            <nav
+              aria-label="Principal no celular"
+              className="absolute right-0 top-12 w-56 rounded-lg border border-linha-forte bg-superficie py-2"
+            >
+              {links.map(([href, label]) => (
+                <a
+                  key={href}
+                  href={href}
+                  className="flex min-h-[44px] items-center px-4 hover:bg-rebaixo"
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
   );

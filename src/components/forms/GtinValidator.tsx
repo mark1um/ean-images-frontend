@@ -26,8 +26,8 @@ export function GtinValidator() {
   const searchHref = `/?ean=${encodeURIComponent(validEans.slice(0, 100).join(','))}`;
 
   return (
-    <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-5 md:p-6">
-      <label htmlFor="gtin-input" className="block text-sm font-semibold text-white">
+    <div className="rounded-xl border border-linha-forte bg-superficie p-5 md:p-6">
+      <label htmlFor="gtin-input" className="block text-sm font-semibold text-tinta">
         Digite ou cole os códigos de barras (um por linha, até {MAX_CODES})
       </label>
       <textarea
@@ -37,25 +37,25 @@ export function GtinValidator() {
         rows={5}
         inputMode="numeric"
         placeholder={'7891910000197\n7894900011517'}
-        className="mt-3 w-full rounded-lg border border-slate-700 bg-slate-950 p-3 font-mono text-slate-100 placeholder:text-slate-600 focus:border-cyan-500 focus:outline-none"
+        className="mt-3 w-full rounded-lg border border-linha-forte bg-fundo p-3 font-mono text-tinta placeholder:text-tinta-3 focus:border-acao focus:outline-none"
       />
 
       {results.length > 0 && (
         <div className="mt-5" aria-live="polite">
-          <p className="text-sm text-slate-300">
+          <p className="text-sm text-tinta-2">
             {validCount} de {results.length} {results.length === 1 ? 'código válido' : 'códigos válidos'}
           </p>
-          <ul className="mt-3 divide-y divide-slate-800 rounded-lg border border-slate-800">
+          <ul className="mt-3 divide-y divide-linha rounded-lg border border-linha">
             {results.map((result, index) => (
               <li key={`${result.input}-${index}`} className="flex items-start gap-3 p-3">
                 {result.valid ? (
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-label="Válido" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ok" aria-label="Válido" />
                 ) : (
                   <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-label="Inválido" />
                 )}
                 <div className="min-w-0">
-                  <p className="break-all font-mono text-white">{result.digits || result.input}</p>
-                  <p className="mt-1 text-sm text-slate-400">
+                  <p className="break-all font-mono text-tinta">{result.digits || result.input}</p>
+                  <p className="mt-1 text-sm text-tinta-3">
                     {result.type && <span>{result.type}</span>}
                     {result.valid && result.prefixInfo && <span> · prefixo de {result.prefixInfo}</span>}
                     {result.error && <span className="text-rose-300">{result.type ? ' · ' : ''}{result.error}</span>}
@@ -66,8 +66,8 @@ export function GtinValidator() {
           </ul>
 
           {validEans.length > 0 && (
-            <div className="mt-5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 p-4">
-              <p className="text-sm text-slate-200">
+            <div className="mt-5 rounded-lg border border-acao bg-acao-suave p-4">
+              <p className="text-sm text-tinta">
                 Precisa da foto desses produtos? Veja quais têm imagem no nosso banco. A consulta é grátis.
               </p>
               <Link href={searchHref} className="btn-primary mt-3 inline-block">

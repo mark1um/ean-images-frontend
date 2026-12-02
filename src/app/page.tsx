@@ -28,6 +28,13 @@ export default function HomePage() {
   const [leadData, setLeadData] = useState<{ email: string; name?: string } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const restoreStarted = useRef(false);
+  const previousStep = useRef<AppStep>(step);
+
+  // Cada passo começa do topo (a tela anterior pode estar rolada)
+  useEffect(() => {
+    if (previousStep.current !== step) window.scrollTo(0, 0);
+    previousStep.current = step;
+  }, [step]);
 
   // Link do e-mail de lembrete: /?recuperar=<leadId> reabre o resultado
   useEffect(() => {
@@ -185,28 +192,43 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950">
-      <HeroSection compact={step !== 'input'} />
-
-      <div
-        className={`mx-auto px-4 pb-20 ${step === 'input' ? 'max-w-5xl' : 'max-w-3xl'}`}
-      >
-        {step === 'input' && (
-          <div className="animate-slide-up space-y-8">
-            <EanInputForm onSubmit={handleAnalyze} isLoading={isLoading} />
+    <div className="min-h-screen">
+      {step === 'input' ? (
+        <div className="mx-auto max-w-6xl px-4 pb-24 pt-6 lg:pt-16">
+          <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-5 lg:self-center">
+              <HeroSection />
+            </div>
+            <div className="lg:col-span-7">
+              <EanInputForm onSubmit={handleAnalyze} isLoading={isLoading} />
+            </div>
+          </div>
+          <div className="mt-24">
             <PricingPlansSection />
+          </div>
+          <div className="mt-16">
             <HomeInfoSection />
           </div>
-        )}
+        </div>
+      ) : (
+        <div className={`mx-auto px-4 pt-8 ${step === 'result' ? 'max-w-6xl' : 'max-w-xl'}`}>
+          <HeroSection compact />
+        </div>
+      )}
 
+      <div
+        className={`mx-auto px-4 ${step === 'input' ? 'hidden' : 'pb-24 pt-6'} ${
+          step === 'result' ? 'max-w-6xl' : 'max-w-xl'
+        }`}
+      >
         {step === 'analyzing' && (
-          <div className="animate-fade-in">
+          <div className="">
             <AnalyzingLoader />
           </div>
         )}
 
         {step === 'lead' && analyzeResult && (
-          <div className="animate-slide-up">
+          <div className="">
             <LeadCaptureForm
               stats={analyzeResult.stats}
               onSubmit={handleLeadSubmit}
@@ -217,13 +239,13 @@ export default function HomePage() {
         )}
 
         {step === 'result' && analyzeResult && (
-          <div className="animate-slide-up space-y-6">
+          <div className=" space-y-6">
             <ResultCard result={analyzeResult} onContinue={handleGoToCheckout} onReset={handleReset} />
           </div>
         )}
 
         {step === 'checkout' && analyzeResult && (
-          <div className="animate-slide-up">
+          <div className="">
             <CheckoutForm
               pricing={analyzeResult.pricing}
               onSubmit={handleCheckout}

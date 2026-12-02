@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Archivo, IBM_Plex_Mono } from 'next/font/google';
 import { Toaster } from 'react-hot-toast';
 import Analytics from './Analytics';
 import { Footer } from '@/components/layout/Footer';
@@ -9,7 +9,8 @@ import { PRICING_PACKAGES, PRICING_TIERS } from '@/lib/pricing';
 import { absoluteUrl, siteDescription, siteName, siteUrl } from '@/lib/site';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo' });
+const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -152,8 +153,14 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" data-theme="dark" suppressHydrationWarning>
       <head>
+        {/* Antes da pintura: aplica o tema salvo e evita piscar o escuro para quem escolheu o claro */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(localStorage.getItem('tema')==='claro')document.documentElement.dataset.theme='light'}catch(e){}",
+          }}
+        />
         <link rel="icon" href="/assets/favicon.ico" sizes="32x32" />
         <link rel="apple-touch-icon" href="/assets/logo-escura.jpg" />
         <link rel="help" type="text/plain" href="/llms.txt" />
@@ -171,7 +178,7 @@ export default function RootLayout({
         />
         <Analytics />
       </head>
-      <body className={inter.className}>
+      <body className={`${archivo.variable} ${plexMono.variable} font-sans`}>
         <Header />
         <main className="pt-16">{children}</main>
         <Footer />
@@ -181,9 +188,9 @@ export default function RootLayout({
           toastOptions={{
             duration: 4000,
             style: {
-              background: '#1e293b',
-              color: '#f1f5f9',
-              border: '1px solid #334155',
+              background: 'var(--superficie)',
+              color: 'var(--tinta)',
+              border: '1px solid var(--linha-forte)',
             },
           }}
         />
