@@ -19,17 +19,13 @@ export type ApiPlan = { code: string; name: string; monthlyQuota: number; priceC
 export type ApiPackage = { code: string; name: string; credits: number; priceCents: number; highlight: boolean };
 export type ApiPricing = { plans: ApiPlan[]; packages: ApiPackage[] };
 
+// Planos mensais sairam da venda em 2026-12 (a API devolve plans: []): so creditos avulsos.
 export const fallbackApiPricing: ApiPricing = {
-  plans: [
-    { code: 'basico', name: 'Básico', monthlyQuota: 300, priceCents: 1490, highlight: false },
-    { code: 'profissional', name: 'Profissional', monthlyQuota: 1500, priceCents: 5990, highlight: true },
-    { code: 'empresa', name: 'Empresa', monthlyQuota: 5000, priceCents: 17990, highlight: false },
-  ],
+  plans: [],
   packages: [
-    { code: 'starter', name: 'Starter', credits: 100, priceCents: 500, highlight: false },
-    { code: 'pro', name: 'Pro', credits: 500, priceCents: 2250, highlight: false },
+    { code: 'starter', name: 'Starter', credits: 200, priceCents: 1000, highlight: false },
     { code: 'business', name: 'Business', credits: 2000, priceCents: 8000, highlight: true },
-    { code: 'scale', name: 'Scale', credits: 10000, priceCents: 35000, highlight: false },
+    { code: 'scale', name: 'Scale', credits: 8000, priceCents: 24000, highlight: false },
   ],
 };
 
@@ -41,8 +37,8 @@ export async function getApiPricing(): Promise<ApiPricing> {
     });
     if (!res.ok) return fallbackApiPricing;
     const data = (await res.json()) as Partial<ApiPricing>;
-    if (!data.plans?.length || !data.packages?.length) return fallbackApiPricing;
-    return { plans: data.plans, packages: data.packages };
+    if (!data.packages?.length) return fallbackApiPricing;
+    return { plans: data.plans ?? [], packages: data.packages };
   } catch {
     return fallbackApiPricing;
   }

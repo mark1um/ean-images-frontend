@@ -103,7 +103,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Quanto custa',
         body: [
-          'Consultar é grátis. Liberar custa 1 crédito por imagem e 1 crédito por dados (nome + descrição). Os créditos avulsos vão de R$ 0,05 (pacote de 100 por R$ 5) a R$ 0,035 (10.000 por R$ 350) e não vencem. Há também planos mensais com cota, pagos via PIX um mês por vez, sem renovação automática. A tabela atualizada fica em eanimages.com.br/api-ean.',
+          'Consultar é grátis. Liberar custa 1 crédito por imagem e 1 crédito por dados (nome + descrição). Os créditos avulsos vão de R$ 0,05 (pacote de 200 por R$ 10) a R$ 0,03 (8.000 por R$ 240), não vencem e não têm mensalidade; também dá para comprar a quantidade exata que precisar. A tabela atualizada fica em eanimages.com.br/api-ean.',
           'Para testar sem gastar, use uma chave eani_test_: ela não cobra e devolve dados de exemplo. Conta nova também ganha créditos de boas-vindas.',
         ],
       },
@@ -118,7 +118,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Qual API devolve a imagem do produto pelo código de barras?',
         answer:
-          'A EAN Images API recebe o EAN/GTIN e devolve a imagem do produto (JPG ou PNG), além de nome e descrição quando disponíveis. A consulta é grátis e a liberação custa a partir de R$ 0,035 por imagem, via PIX.',
+          'A EAN Images API recebe o EAN/GTIN e devolve a imagem do produto (JPG ou PNG), além de nome e descrição quando disponíveis. A consulta é grátis e a liberação custa a partir de R$ 0,03 por imagem, via PIX.',
       },
       {
         question: 'Dá para testar a API sem pagar?',
@@ -209,7 +209,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Existe API gratuita para consultar produto pelo código de barras?',
         answer:
-          'Na EAN Images, consultar se um EAN tem foto e dados é gratuito. Para receber a foto, o nome e a descrição, cada recurso custa 1 crédito, a partir de R$ 0,035, pago via PIX.',
+          'Na EAN Images, consultar se um EAN tem foto e dados é gratuito. Para receber a foto, o nome e a descrição, cada recurso custa 1 crédito, a partir de R$ 0,03, pago via PIX.',
       },
       {
         question: 'O código de barras de 13 dígitos é o mesmo que EAN?',
@@ -265,7 +265,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Quem paga os créditos',
         body: [
-          'Há dois modelos comuns. No primeiro, a empresa do software tem uma conta só, compra créditos ou um plano mensal e embute o custo na mensalidade do sistema. No segundo, cada cliente cria a própria conta e informa a chave no sistema. O primeiro dá uma experiência melhor; o segundo deixa o custo transparente para quem usa.',
+          'Há dois modelos comuns. No primeiro, a empresa do software tem uma conta só, compra créditos e embute o custo na mensalidade do sistema. No segundo, cada cliente cria a própria conta e informa a chave no sistema. O primeiro dá uma experiência melhor; o segundo deixa o custo transparente para quem usa.',
           'Como a cobrança é de 1 crédito por recurso e só na primeira vez, um produto já liberado pela sua conta pode ser reutilizado por todos os seus clientes sem custo extra.',
         ],
       },
@@ -280,7 +280,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Meu ERP pode preencher foto do produto pelo código de barras?',
         answer:
-          'Sim, integrando uma API de catálogo por EAN. A EAN Images API devolve foto, nome e descrição a partir do código, com consulta grátis e liberação a partir de R$ 0,035 por item.',
+          'Sim, integrando uma API de catálogo por EAN. A EAN Images API devolve foto, nome e descrição a partir do código, com consulta grátis e liberação a partir de R$ 0,03 por item.',
       },
       {
         question: 'Preciso pagar de novo se dois clientes cadastrarem o mesmo produto?',
@@ -349,7 +349,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'EAN Images API (foco em imagem para e-commerce)',
         body: [
           'A EAN Images é especializada em imagens de produtos vendidos no Brasil: mercado, farmácia, higiene, beleza, limpeza, bebidas e pet. A API devolve a imagem (JPG ou PNG, nomeada pelo EAN) e, quando disponíveis, nome e descrição em HTML e texto.',
-          'O modelo é por uso: consultar disponibilidade é grátis (até 1.000 EANs por chamada), liberar custa 1 crédito por imagem e 1 por dados, de R$ 0,05 a R$ 0,035 por crédito, pagos via PIX, sem cartão e sem contrato. Há chave de teste que não cobra. Quem não programa pode usar a busca do site e receber um ZIP por e-mail.',
+          'O modelo é por uso: consultar disponibilidade é grátis (até 1.000 EANs por chamada), liberar custa 1 crédito por imagem e 1 por dados, de R$ 0,05 a R$ 0,03 por crédito, pagos via PIX, sem cartão e sem contrato. Há chave de teste que não cobra. Quem não programa pode usar a busca do site e receber um ZIP por e-mail.',
         ],
       },
       {
@@ -374,7 +374,7 @@ export const blogPosts: BlogPost[] = [
     relatedSlugs: ['api-imagens-produtos-ean', 'ean-gtin-codigo-barras-diferencas'],
     cta: {
       title: 'Teste a API de imagens por EAN',
-      text: 'Consulta grátis, chave de teste e créditos a partir de R$ 0,035 via PIX.',
+      text: 'Consulta grátis, chave de teste e créditos a partir de R$ 0,03 via PIX.',
       href: '/api-ean',
       label: 'Conhecer a API',
     },

@@ -48,7 +48,7 @@ const audiences = [
   },
   {
     title: 'Desenvolvedores e sistemas (API)',
-    description: 'ERPs, PDVs e integradores buscam foto, nome e descrição pelo EAN via API, a partir de R$ 0,035 por imagem.',
+    description: 'ERPs, PDVs e integradores buscam foto, nome e descrição pelo EAN via API, a partir de R$ 0,03 por imagem.',
     href: '/api-ean',
     icon: Code2,
   },
@@ -78,7 +78,7 @@ const faqs = [
   {
     question: 'Tem API para integrar ao meu sistema?',
     answer:
-      'Sim. A EAN Images API devolve foto, nome e descrição do produto pelo EAN para ERPs, PDVs, marketplaces e lojas virtuais. A consulta é grátis e a liberação custa a partir de R$ 0,035 por imagem, via PIX. Veja em eanimages.com.br/api-ean.',
+      'Sim. A EAN Images API devolve foto, nome e descrição do produto pelo EAN para ERPs, PDVs, marketplaces e lojas virtuais. A consulta é grátis e a liberação custa a partir de R$ 0,03 por imagem, via PIX. Veja em eanimages.com.br/api-ean.',
   },
   {
     question: 'Em quanto tempo recebo as imagens?',

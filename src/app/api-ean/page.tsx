@@ -19,7 +19,7 @@ export const revalidate = 3600;
 const pageUrl = absoluteUrl(apiLandingPath);
 const pageTitle = 'API de imagens e dados de produtos por EAN/GTIN';
 const pageDescription =
-  'API REST brasileira para buscar foto, nome e descrição de produtos pelo código de barras (EAN/GTIN). Consulta de disponibilidade grátis, a partir de R$ 0,035 por imagem, pagamento via PIX.';
+  'API REST brasileira para buscar foto, nome e descrição de produtos pelo código de barras (EAN/GTIN). Consulta de disponibilidade grátis, a partir de R$ 0,03 por imagem, pagamento via PIX.';
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -118,7 +118,7 @@ const faqs = [
   {
     question: 'Quanto custa a API de imagens de produtos?',
     answer:
-      'Há créditos avulsos pré-pagos, que não vencem, e planos mensais com cota de créditos, todos pagos via PIX. Os preços partem de R$ 0,05 por crédito e caem com o volume. Baixar de novo um produto já liberado não consome créditos.',
+      'Você compra créditos avulsos pré-pagos via PIX, que não vencem: um pacote pronto ou a quantidade exata que precisar. Vai de R$ 0,05 a R$ 0,03 por crédito, caindo com o volume, sem mensalidade. Baixar de novo um produto já liberado não consome créditos.',
   },
   {
     question: 'Preciso de cartão de crédito ou contrato?',
@@ -336,6 +336,8 @@ export default async function ApiEanPage() {
             </table>
           </div>
 
+          {pricing.plans.length > 0 && (
+          <>
           <h3 className="text-lg font-semibold text-tinta mt-8 mb-3">Planos mensais (PIX, sem renovação automática)</h3>
           <div className="overflow-x-auto rounded-lg border border-linha-forte">
             <table className="w-full text-left text-sm">
@@ -359,7 +361,10 @@ export default async function ApiEanPage() {
               </tbody>
             </table>
           </div>
+          </>
+          )}
           <p className="mt-4 text-sm text-tinta-3">
+            Também dá para comprar qualquer quantidade de créditos no painel, pelo mesmo preço por faixa.{' '}
             Conta nova ganha créditos de boas-vindas. Precisa de mais volume? Fale com a gente pelo{' '}
             <Link href="/contato" className="text-acao hover:underline">contato</Link>.
           </p>
