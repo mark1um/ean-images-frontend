@@ -10,7 +10,8 @@ import { absoluteUrl, siteDescription, siteName, siteUrl } from '@/lib/site';
 import './globals.css';
 
 const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo' });
-const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono' });
+// Fonte só de rótulos: sem preload, para não disputar banda com o título (LCP)
+const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
