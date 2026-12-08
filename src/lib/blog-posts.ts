@@ -765,32 +765,70 @@ export const blogPosts: BlogPost[] = [
     slug: 'imagens-produto-conversao-ecommerce',
     title: 'Como imagens de produto impactam a conversão no e-commerce',
     description:
-      'Entenda por que imagens corretas, nítidas e consistentes aumentam confiança e reduzem fricção na jornada de compra.',
+      'Por que foto errada, genérica ou ausente derruba vendas, quais erros de imagem mais custam caro e como priorizar a correção do catálogo pelo EAN.',
     tag: 'E-commerce',
     publishedAt: '2026-08-14',
-    updatedAt: '2026-08-14',
-    readTime: '6 min',
-    keywords: ['imagens de produto', 'conversão no e-commerce', 'foto de produto', 'vitrine online'],
+    updatedAt: '2026-12-08',
+    readTime: '9 min',
+    keywords: [
+      'imagens de produto',
+      'conversão no e-commerce',
+      'foto de produto vende mais',
+      'produto sem foto',
+      'vitrine online',
+    ],
     sections: [
       {
-        heading: 'Imagem é informação de compra',
+        heading: 'A foto é a primeira resposta para o comprador',
         body: [
-          'Em uma página de produto, a imagem não é apenas decoração. Ela confirma embalagem, variante, tamanho, marca, sabor, cor e outros sinais que o comprador usa para decidir se está no item certo.',
-          'Quando a imagem está ausente, genérica ou errada, o cliente precisa compensar a falta de confiança lendo mais detalhes, comparando em outros sites ou abandonando a compra.',
+          'Na loja física o cliente pega a embalagem, gira, lê o rótulo e confere o tamanho. Na loja online, a foto faz esse trabalho sozinha. É ela que responde, em menos de um segundo, se aquele é o produto que a pessoa procura: a marca certa, o sabor certo, o volume certo, a versão certa.',
+          'Por isso imagem de produto não é enfeite. É informação de compra. Quando a foto falta ou não confirma o que o título diz, o comprador precisa compensar a dúvida de outro jeito: lê a descrição inteira, abre outra aba para comparar, pergunta no chat ou simplesmente desiste. Cada um desses caminhos é uma chance a mais de a venda não acontecer.',
+          'Em listagens de busca e categoria, o efeito é ainda maior. Um item sem foto, com placeholder cinza ou com imagem pequena e borrada perde o clique para o vizinho que mostra a embalagem com nitidez, mesmo que o preço seja igual.',
         ],
       },
       {
-        heading: 'Consistência melhora a percepção da loja',
+        heading: 'Os erros de imagem que mais custam caro',
         body: [
-          'Catálogos com imagens padronizadas passam uma sensação de operação mais confiável. Isso vale para e-commerce próprio, loja em marketplace, aplicativo de delivery, catálogo B2B e venda por WhatsApp.',
-          'A consistência também facilita revisão interna: equipes conseguem identificar rapidamente SKUs sem imagem, duplicados ou produtos com foto incompatível.',
+          'Produto sem foto. É o erro mais visível e, curiosamente, nem sempre o mais caro, porque o comprador pelo menos sabe que falta informação. Em marketplaces, porém, anúncio sem imagem muitas vezes nem pode ser publicado, então o prejuízo é o produto parado no estoque.',
+          'Foto da variação errada. Shampoo de 400 ml com foto do de 200 ml, refrigerante zero com foto do tradicional, refil com foto do frasco. Esse é o erro que mais gera devolução e reclamação, porque o cliente comprou confiando na imagem e recebeu outra coisa. Na maioria dos casos, a origem é cadastro feito pelo nome do produto e não pelo código.',
+          'Embalagem antiga. Marcas mudam rótulo, logotipo e formato com frequência. A foto antiga não é exatamente errada, mas faz o cliente hesitar ("será que é o mesmo produto?") e passa sensação de loja desatualizada.',
+          'Kit confundido com unidade. Foto de fardo em anúncio de unidade, ou o contrário, cria expectativa de preço errada. O comprador acha que está levando seis pelo preço de um, ou acha caro algo que na verdade é barato.',
+          'Foto genérica ou de banco de imagens. Um "copo de suco" ilustrativo no lugar da embalagem real não confirma nada. Para produto de marca, o comprador quer ver a embalagem que vai chegar na casa dele.',
         ],
       },
       {
-        heading: 'Como priorizar a atualização de imagens',
+        heading: 'Por que o EAN resolve a maior parte desses erros',
         body: [
-          'Comece pelos produtos com maior tráfego, maior margem, maior recorrência ou maior taxa de abandono. Depois avance para categorias inteiras, usando o EAN para organizar a busca e evitar confusão entre produtos parecidos.',
-          'Para catálogos grandes, a abordagem por lote costuma ser mais eficiente do que corrigir item por item apenas quando surge reclamação.',
+          'O nome do produto muda de fornecedor para fornecedor: "Sab. Líq. 250ml", "Sabonete Líquido 250 ML", "Sabonete liquido erva doce 250ml". Já o EAN, o número do código de barras, é o mesmo em qualquer cadastro, porque identifica exatamente aquela versão do produto: aquele sabor, aquele volume, aquela embalagem. Se você ainda tem dúvida sobre o que é o código, o [guia de EAN e GTIN](/blog/ean-gtin-codigo-barras-diferencas) explica os tipos e como ele é formado.',
+          'Quando a foto é buscada e conferida pelo EAN, a chance de trocar variação cai muito. Não é preciso adivinhar qual imagem corresponde a qual nome. O arquivo vem ligado ao código, e o código já está no seu ERP, na nota fiscal do fornecedor e na própria embalagem.',
+          'Na EAN Images, por exemplo, cada arquivo entregue já vem nomeado com o próprio EAN (7891234567890.jpg). Isso facilita subir as fotos em lote na plataforma da loja sem precisar renomear nada nem conferir uma por uma.',
+        ],
+      },
+      {
+        heading: 'Como priorizar a correção sem travar a operação',
+        body: [
+          'Catálogo grande não se corrige de uma vez, e nem precisa. O caminho mais eficiente é atacar primeiro onde a foto ruim custa mais dinheiro:',
+          '1. Produtos mais vendidos e mais visitados. Uma foto melhor aqui afeta muitos pedidos de uma vez.',
+          '2. Produtos com devolução ou reclamação de "veio diferente". Quase sempre o problema começa na imagem ou no cadastro.',
+          '3. Itens em campanha, promoção ou anúncio pago. Pagar por clique e mandar o cliente para uma página sem foto é desperdiçar verba.',
+          '4. Estoque parado com margem boa. Às vezes o produto não gira porque ninguém consegue ver o que ele é.',
+          '5. Categorias inteiras, uma por vez. Depois dos casos urgentes, corrigir por categoria deixa a vitrine visualmente consistente, o que melhora a percepção da loja como um todo.',
+          'Para saber o tamanho do problema antes de gastar qualquer coisa, exporte a lista de EANs do seu sistema e faça uma consulta em lote. Você vê na hora quantos produtos têm imagem disponível e quantos vão precisar de foto própria ou de saneamento do cadastro. O passo a passo dessa análise está no guia de [auditoria de produtos sem imagem](/blog/auditoria-catalogo-produtos-sem-imagem).',
+        ],
+      },
+      {
+        heading: 'Consistência visual também vende',
+        body: [
+          'Além de cada foto estar certa, o conjunto importa. Uma categoria em que metade dos produtos tem fundo branco e a outra metade tem fotos de celular em cima do balcão passa sensação de improviso. Fotos com o mesmo enquadramento, fundo e proporção deixam a loja com cara de operação organizada, e isso pesa na confiança de quem está comprando pela primeira vez.',
+          'Consistência também ajuda a equipe interna. Com um padrão definido, fica fácil bater o olho na listagem e perceber o que está fora: o produto sem foto, a imagem duplicada, a foto de outra marca. Um [checklist de imagens para catálogo](/blog/checklist-imagens-catalogo-digital) ajuda a transformar esse padrão em rotina.',
+        ],
+      },
+      {
+        heading: 'Como medir se a troca de fotos funcionou',
+        body: [
+          'Antes de trocar as imagens de um grupo de produtos, anote os números das últimas semanas: visitas na página do produto, taxa de adição ao carrinho, taxa de conversão e devoluções. Depois da troca, acompanhe os mesmos números pelo mesmo período.',
+          'Compare grupos parecidos. Se você corrigiu a categoria de higiene e não mexeu em limpeza, as duas servem de comparação natural, porque sofrem os mesmos efeitos de sazonalidade e de campanha.',
+          'Olhe também para os sinais indiretos: menos perguntas no chat do tipo "esse é o de 1 litro?", menos devoluções por produto diferente e mais cliques nas listagens. Muitas vezes o ganho aparece primeiro na operação, com menos atendimento e menos troca, e só depois no faturamento.',
         ],
       },
     ],
@@ -798,15 +836,25 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Imagem de produto influencia SEO?',
         answer:
-          'Influência direta ou indiretamente porque melhora a experiência da página, reduz dúvidas do comprador e ajuda mecanismos de busca a entenderem melhor o conteúdo do produto quando há contexto, alt text e dados corretos.',
+          'Sim, de forma direta e indireta. Imagens com nome de arquivo descritivo, texto alternativo e boa qualidade podem aparecer no Google Imagens e em resultados de produto, e uma página com foto clara retém melhor o visitante. O guia de SEO para imagens de produtos detalha o que fazer.',
       },
       {
         question: 'Qual imagem priorizar primeiro em um catálogo grande?',
         answer:
-          'Comece por produtos com maior tráfego, margem, recorrência, estoque parado ou abandono de carrinho, depois avance por categorias inteiras.',
+          'Comece pelos produtos mais vendidos e visitados, pelos que têm devolução por "veio diferente" e pelos que estão em campanha paga. Depois avance por categorias inteiras para deixar a vitrine consistente.',
+      },
+      {
+        question: 'Foto de fabricante é melhor que foto própria?',
+        answer:
+          'Para produtos de marca, a foto oficial da embalagem costuma ser a mais confiável, porque mostra exatamente o que o cliente vai receber. Fotos próprias fazem mais sentido para produtos sem EAN, artesanais, a granel ou para mostrar o produto em uso.',
+      },
+      {
+        question: 'Como saber quantos produtos do meu catálogo estão sem foto disponível?',
+        answer:
+          'Exporte os EANs do seu ERP ou da plataforma da loja e faça uma consulta em lote. A análise mostra quais códigos têm imagem disponível antes de qualquer pagamento.',
       },
     ],
-    relatedSlugs: ['checklist-imagens-catalogo-digital', 'organizar-skus-marketplaces-ean'],
+    relatedSlugs: ['checklist-imagens-catalogo-digital', 'auditoria-catalogo-produtos-sem-imagem'],
   },
   {
     slug: 'organizar-skus-marketplaces-ean',
@@ -1278,32 +1326,83 @@ export const blogPosts: BlogPost[] = [
     slug: 'checklist-imagens-catalogo-digital',
     title: 'Checklist de imagens para catálogo digital de produtos',
     description:
-      'Um checklist prático para revisar imagens de produtos antes de publicar em loja virtual, marketplace ou catálogo B2B.',
+      'Checklist prático para revisar fotos de produtos antes de publicar em loja virtual, marketplace ou catálogo B2B: produto certo, qualidade, arquivo, nome e controle.',
     tag: 'Operação',
     publishedAt: '2026-08-14',
-    updatedAt: '2026-08-14',
-    readTime: '6 min',
-    keywords: ['checklist de imagens', 'catálogo digital', 'cadastro de produtos', 'imagem para marketplace'],
+    updatedAt: '2026-12-08',
+    readTime: '9 min',
+    keywords: [
+      'checklist de imagens',
+      'catálogo digital',
+      'cadastro de produtos',
+      'imagem para marketplace',
+      'padrão de foto de produto',
+    ],
     sections: [
       {
-        heading: 'Critérios mínimos de qualidade',
+        heading: 'Para que serve um checklist de imagens',
         body: [
-          'A imagem deve mostrar o produto correto, estar nítida, não cortar informações importantes da embalagem e ter resolução suficiente para zoom ou visualização em telas maiores.',
-          'Evite fotos com marca d’água de terceiros, baixa iluminação, distorção, fundo confuso ou produto diferente da descrição cadastrada.',
+          'Quem cuida de cadastro sabe que o erro raramente é a falta de vontade. É o volume. Com centenas de produtos entrando por mês, cada pessoa da equipe acaba conferindo a foto de um jeito diferente, e o que passa batido só aparece quando o cliente reclama.',
+          'Um checklist resolve isso porque transforma "a foto está boa?" em perguntas objetivas que qualquer pessoa responde igual. Abaixo está o checklist que usamos como referência, dividido em cinco blocos. Use como está ou adapte às regras do seu canal de venda.',
         ],
       },
       {
-        heading: 'Conferência por EAN',
+        heading: '1. O produto é o certo?',
         body: [
-          'Sempre que possível, compare a imagem com o EAN do produto. Isso reduz risco de trocar sabores, volumes, cores, kits, refis ou embalagens visualmente parecidas.',
-          'A conferência por EAN também cria uma rotina objetiva para equipes de cadastro, compra, estoque e marketplace trabalharem sobre a mesma referência.',
+          'Essa é a parte mais importante e a que mais falha. Uma foto linda do produto errado é pior do que nenhuma foto.',
+          'O EAN da foto bate com o EAN do cadastro. Sempre que possível, confira pelo código e não pelo nome.',
+          'A variação está correta: sabor, cor, fragrância, voltagem, tamanho, volume ou peso visíveis na embalagem são os mesmos do anúncio.',
+          'Unidade, kit e fardo não estão trocados. Se o anúncio é de uma unidade, a foto mostra uma unidade.',
+          'A embalagem é a atual. Se a marca mudou o rótulo, a foto antiga deve ser substituída.',
+          'Não é refil no lugar do produto completo (nem o contrário).',
+          'Se o EAN que você tem em mãos parece estranho, com dígitos a menos ou começando com 2, vale passar no [verificador de código de barras](/verificar-codigo-de-barras) antes de seguir. Códigos que começam com 2 normalmente são internos da loja (de balança ou etiqueta própria) e não terão foto de fabricante.',
         ],
       },
       {
-        heading: 'Organização dos arquivos',
+        heading: '2. A qualidade é suficiente?',
         body: [
-          'Nomeie arquivos com uma chave clara, como EAN ou SKU, e mantenha uma planilha de controle com status de imagem, origem, data de atualização e observações de uso.',
-          'Esse controle evita retrabalho quando o produto muda de embalagem, entra em novo canal de venda ou precisa ser auditado por uma equipe externa.',
+          'Nitidez: o texto principal do rótulo dá para ler quando a imagem é ampliada.',
+          'Resolução: a imagem tem tamanho para o zoom da sua plataforma. Como referência, a maioria dos marketplaces trabalha bem com imagens a partir de 1000 pixels no lado maior.',
+          'Enquadramento: o produto ocupa a maior parte da imagem, sem cortar tampa, rótulo ou base.',
+          'Fundo: neutro, de preferência branco, sem objetos que confundam o que está à venda. Para a foto principal de marketplace, fundo branco costuma ser exigência.',
+          'Sem marca d’água, logotipo de outra loja, preço, selo de promoção ou texto sobreposto na foto principal. Marketplaces e o Google Shopping costumam reprovar esse tipo de imagem.',
+          'Sem distorção: a proporção do produto não foi esticada para caber no quadro.',
+        ],
+      },
+      {
+        heading: '3. O arquivo está pronto para publicar?',
+        body: [
+          'Formato aceito pelo canal: JPG e PNG funcionam em praticamente todos; WebP é ótimo para o seu próprio site, mas confira se o marketplace aceita.',
+          'Peso razoável. Arquivos muito pesados deixam a página lenta, principalmente no celular. Para o site próprio, vale comprimir sem perder nitidez.',
+          'Proporção padronizada por categoria. Se uma categoria usa imagem quadrada, todas usam. Isso deixa a vitrine alinhada.',
+          'A imagem abre por um link público, sem login. Feeds de produto e marketplaces precisam conseguir baixar a foto sozinhos.',
+        ],
+      },
+      {
+        heading: '4. O nome e o texto ajudam a encontrar?',
+        body: [
+          'Nome do arquivo com chave estável, de preferência o EAN (7891234567890.jpg) ou o SKU. Nada de IMG_4032.jpg. O nome pelo EAN facilita subir em lote, auditar e trocar a foto depois.',
+          'Texto alternativo (alt) descritivo: marca, tipo de produto e variação, como "Sabonete líquido Marca X erva-doce 250 ml". Sem repetir palavra-chave à toa.',
+          'Fotos adicionais, quando houver, mostram informação útil: verso com tabela nutricional, lateral com modo de uso, detalhe do material.',
+          'Esses cuidados também contam para o Google. O guia de [SEO para imagens de produtos](/blog/seo-para-imagens-de-produtos) explica cada ponto em mais detalhe.',
+        ],
+      },
+      {
+        heading: '5. Existe controle depois de publicar?',
+        body: [
+          'Uma planilha (ou campo no ERP) com o status da imagem de cada produto: sem foto, foto pendente de revisão, foto aprovada.',
+          'Origem da imagem registrada: fabricante, fornecedor, banco de imagens por EAN ou produção própria. Isso evita dúvida sobre direito de uso mais tarde.',
+          'Data da última revisão, para saber quando conferir de novo.',
+          'Responsável pela aprovação, para a equipe saber a quem perguntar.',
+          'Revisão periódica programada, principalmente depois de troca de fornecedor, migração de sistema ou entrada em novo marketplace.',
+        ],
+      },
+      {
+        heading: 'Como aplicar o checklist em um catálogo grande',
+        body: [
+          'Ninguém vai conferir 5 mil produtos foto por foto, e não precisa. Comece separando o catálogo em três grupos: produtos sem imagem, produtos com imagem suspeita e produtos com imagem já aprovada. O primeiro grupo se resolve em lote. Exporte os EANs, consulte quais têm imagem disponível e baixe tudo de uma vez, já com os arquivos nomeados pelo código.',
+          'Uma dica prática para a consulta em lote: exporte a planilha com a coluna de EAN formatada como texto. O Excel costuma transformar códigos longos em notação científica (7,89123E+12) ou cortar o zero à esquerda de códigos de 12 dígitos, e aí o código deixa de ser reconhecido.',
+          'O segundo grupo, o das fotos suspeitas, é onde o checklist mais ajuda. Aplique os blocos 1 e 2 por categoria, começando pelas que mais vendem. O método completo está no guia de [auditoria de catálogo](/blog/auditoria-catalogo-produtos-sem-imagem), e o passo a passo de download está em [como baixar imagens de produtos pelo EAN](/blog/baixar-imagens-produtos-pelo-ean).',
         ],
       },
     ],
@@ -1311,12 +1410,22 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'O checklist deve ser feito antes ou depois da publicação?',
         answer:
-          'O ideal é revisar antes da publicação, mas catálogos grandes também se beneficiam de auditorias periódicas para corrigir produtos sem foto, imagem desatualizada ou variação incorreta.',
+          'O ideal é antes. Mas catálogos grandes também precisam de revisões periódicas para pegar produtos sem foto, embalagem desatualizada ou variação trocada que entraram ao longo do tempo.',
       },
       {
         question: 'Como nomear arquivos de imagem de produto?',
         answer:
-          'Use uma chave estável, como EAN ou SKU, e mantenha controle de origem, data de atualização e observações de uso.',
+          'Use uma chave estável, como o EAN ou o SKU, por exemplo 7891234567890.jpg. Para mais de uma foto do mesmo produto, acrescente um sufixo: 7891234567890-2.jpg.',
+      },
+      {
+        question: 'Qual o tamanho ideal de imagem para marketplace?',
+        answer:
+          'Cada canal tem sua regra, mas imagens a partir de 1000 pixels no lado maior, com fundo branco na foto principal e sem texto sobreposto, são aceitas pela maioria dos marketplaces e permitem zoom.',
+      },
+      {
+        question: 'Por que meu EAN não é reconhecido na planilha?',
+        answer:
+          'Na maioria das vezes, o Excel converteu o código para notação científica ou removeu o zero à esquerda. Formate a coluna como texto antes de colar ou exportar os códigos.',
       },
     ],
     relatedSlugs: ['baixar-imagens-produtos-pelo-ean', 'imagens-produto-conversao-ecommerce'],
@@ -1325,32 +1434,85 @@ export const blogPosts: BlogPost[] = [
     slug: 'seo-para-imagens-de-produtos',
     title: 'SEO para imagens de produtos: como preparar fotos para buscadores',
     description:
-      'Aprenda como nomes de arquivo, texto alternativo, contexto da página e qualidade visual ajudam imagens de produto a performar melhor na busca.',
+      'Guia prático de SEO para fotos de produto: nome do arquivo, texto alternativo, formato, peso, lazy loading, dados estruturados e sitemap de imagens.',
     tag: 'SEO',
     publishedAt: '2026-09-14',
-    updatedAt: '2026-09-14',
-    readTime: '7 min',
-    keywords: ['SEO para imagens', 'imagem de produto SEO', 'alt text produto', 'Google Imagens e-commerce'],
+    updatedAt: '2026-12-08',
+    readTime: '10 min',
+    keywords: [
+      'SEO para imagens',
+      'imagem de produto SEO',
+      'alt text produto',
+      'Google Imagens e-commerce',
+      'otimizar imagens loja virtual',
+    ],
     sections: [
       {
-        heading: 'Imagem boa precisa de contexto claro',
+        heading: 'Como o Google entende uma imagem de produto',
         body: [
-          'Buscadores não avaliam a imagem isoladamente. Eles interpretam o arquivo junto com título da página, descrição do produto, legenda, texto alternativo, dados estruturados e links internos.',
-          'Por isso, uma foto correta por EAN ganha mais valor quando aparece em uma página com nome do produto, marca, categoria, variação e informações comerciais consistentes.',
+          'O Google não "olha" a foto como uma pessoa. Ele junta vários sinais para entender o que a imagem mostra e quando vale exibi-la: o texto da página em volta, o título, o texto alternativo, o nome do arquivo, os dados estruturados do produto e os links que apontam para a página.',
+          'Isso tem uma consequência prática: a melhor foto do mundo rende pouco em uma página vazia. E uma foto correta, ligada ao EAN, em uma página com nome, marca, variação e descrição consistentes rende muito, tanto no Google Imagens quanto nos resultados de produto e na aba Shopping.',
+          'Os pontos abaixo seguem as recomendações públicas do Google para imagens e foram organizados na ordem em que costumam fazer mais diferença em lojas virtuais. Eles valem também para as respostas com IA, que usam o mesmo índice. O artigo sobre [GEO e SEO para e-commerce](/blog/geo-seo-ia-generativa-ecommerce) explica essa relação.',
         ],
       },
       {
-        heading: 'Boas práticas para arquivo e texto alternativo',
+        heading: '1. Use a tag de imagem de verdade',
         body: [
-          'Use nomes de arquivo descritivos quando possível, evitando sequências genéricas como IMG_001. Em catálogos grandes, incluir EAN ou SKU no nome ajuda a rastrear origem e reduzir trocas acidentais.',
-          'O texto alternativo deve descrever o produto de forma objetiva. Em vez de repetir palavras-chave, informe marca, tipo, volume, sabor, cor ou variação quando esses detalhes forem visíveis e relevantes.',
+          'O Google encontra imagens no atributo src da tag img (ou dentro de picture). Imagens colocadas como fundo via CSS não são indexadas como imagem. Muitos temas de loja usam background-image no carrossel da página de produto. Se for o seu caso, a foto principal precisa estar também em uma tag img.',
+          'A imagem também precisa estar liberada no robots.txt. Parece óbvio, mas é comum bloquear a pasta de mídia ou o domínio da CDN sem perceber, e aí nenhuma foto do catálogo aparece no Google Imagens.',
         ],
       },
       {
-        heading: 'Qualidade visual também é experiência de página',
+        heading: '2. Texto alternativo que descreve o produto',
         body: [
-          'Imagens nítidas, leves e bem dimensionadas ajudam o usuário a confirmar o produto sem esperar carregamentos longos. Essa experiência é especialmente importante em mobile, onde a foto costuma ser o primeiro elemento analisado.',
-          'Para SEO e GEO, o objetivo não é criar marcações especiais para IA, mas entregar uma página pública, rápida, rastreável e útil para quem precisa decidir ou cadastrar o produto.',
+          'O texto alternativo (alt) é o que o Google mais usa para entender a foto, além de ser lido por leitores de tela. Ele deve descrever o que aparece na imagem, de forma objetiva.',
+          'Ruim: alt="produto" ou alt="sabonete sabonete barato sabonete líquido promoção".',
+          'Bom: alt="Sabonete líquido Marca X erva-doce 250 ml".',
+          'Inclua marca, tipo de produto e a variação visível (sabor, cor, volume). Não repita palavras-chave e não descreva o que não aparece na foto. Em fotos adicionais, descreva o que aquela foto mostra de diferente: "verso com tabela nutricional", "frasco aberto mostrando a válvula".',
+          'Em catálogos grandes, o alt pode ser gerado a partir do cadastro (marca + nome + variação). Só confira se o cadastro está limpo, senão o erro do cadastro vira erro de SEO.',
+        ],
+      },
+      {
+        heading: '3. Nome de arquivo descritivo ou pelo EAN',
+        body: [
+          'O nome do arquivo é um sinal fraco para o Google, mas ajuda, e ajuda muito na organização. Evite IMG_0042.jpg. Duas boas opções: um nome descritivo (sabonete-liquido-marca-x-erva-doce-250ml.jpg) ou o próprio EAN (7891234567890.jpg).',
+          'O nome pelo EAN vence em operação: você sabe exatamente qual produto é cada arquivo, consegue subir fotos em lote e auditar o catálogo cruzando planilhas. Muitas plataformas renomeiam o arquivo ao publicar de qualquer forma. Nesse caso, o que fica valendo para o Google é o alt e o contexto da página.',
+        ],
+      },
+      {
+        heading: '4. Formato, tamanho e velocidade',
+        body: [
+          'Página lenta perde visitante e perde posição. As imagens costumam ser o item mais pesado de uma página de produto, então é aí que está o maior ganho.',
+          'Formato: WebP e AVIF geram arquivos bem menores que JPG com a mesma qualidade e são aceitos pelos navegadores atuais. JPG continua sendo a opção segura para feeds e marketplaces.',
+          'Tamanhos responsivos: use srcset para entregar uma imagem menor no celular e a grande só em telas grandes. Não faz sentido baixar uma foto de 2000 pixels para exibir em um quadro de 360.',
+          'Lazy loading: carregue sob demanda (loading="lazy") as imagens que ficam abaixo da primeira dobra, como galerias, produtos relacionados e avaliações. Mas não use lazy loading na foto principal do produto. Ela é normalmente o maior elemento da tela, e atrasá-la piora o LCP, uma das métricas de experiência que o Google acompanha.',
+          'Dimensões declaradas: informe largura e altura (ou a proporção) para o layout não pular enquanto a imagem carrega.',
+        ],
+      },
+      {
+        heading: '5. Dados estruturados de produto',
+        body: [
+          'A marcação Product do schema.org diz ao Google, em formato de dados, qual é o produto, a imagem, o preço, a disponibilidade e o identificador. Para produtos com código de barras, informe o GTIN no campo gtin13 (ou gtin, que aceita qualquer tamanho). É o mesmo número do EAN.',
+          'Isso ajuda a página a se qualificar para resultados com preço e disponibilidade e conecta sua oferta ao produto certo, sem confusão com variações parecidas. A imagem informada no campo image deve ser a mesma que aparece na página.',
+        ],
+      },
+      {
+        heading: '6. Sitemap de imagens e acesso público',
+        body: [
+          'Se a sua plataforma carrega as fotos via JavaScript ou de um domínio de CDN, vale incluir as imagens no sitemap (extensão image:image) para ajudar o Google a descobri-las. Muitas plataformas de e-commerce já fazem isso sozinhas, então confira antes de criar outro.',
+          'A URL da imagem precisa ser estável. Se o endereço muda a cada deploy ou expira depois de algumas horas, o Google perde a referência e precisa redescobrir tudo.',
+        ],
+      },
+      {
+        heading: 'Checklist rápido de SEO para fotos de produto',
+        body: [
+          'Foto principal em tag img, liberada no robots.txt e sem lazy loading.',
+          'Alt com marca, tipo e variação; fotos extras com alt próprio.',
+          'Arquivo nomeado pelo EAN ou de forma descritiva.',
+          'WebP ou AVIF no site, com srcset e largura/altura declaradas.',
+          'Dados estruturados Product com image e gtin13 preenchidos.',
+          'Imagem correta para o EAN cadastrado. Nenhuma técnica de SEO compensa foto do produto errado. Para revisar isso em lote, use o [checklist de imagens para catálogo](/blog/checklist-imagens-catalogo-digital).',
+          'Se você também anuncia no Google Shopping, os mesmos cuidados valem para o feed. Veja o guia de [EAN, imagens e dados para Google Shopping](/blog/dados-produto-google-shopping-ean).',
         ],
       },
     ],
@@ -1358,46 +1520,102 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Preciso repetir a palavra-chave no alt text?',
         answer:
-          'Não. O alt text deve ser útil e descritivo. Repetição artificial de palavras-chave pode piorar a experiência e não acrescenta valor real.',
+          'Não. O alt deve descrever a imagem de forma útil. Repetir palavras-chave não ajuda e pode ser visto como spam. Marca, tipo de produto e variação já bastam.',
       },
       {
-        question: 'O nome do arquivo com EAN ajuda?',
+        question: 'O nome do arquivo com EAN ajuda no SEO?',
         answer:
-          'Ajuda principalmente na organização e auditoria do catálogo. Para buscadores, o conjunto da página e a qualidade do conteúdo continuam sendo mais importantes.',
+          'Ajuda pouco no ranking e muito na organização. O Google dá mais peso ao alt, ao texto da página e aos dados estruturados. O nome pelo EAN facilita subir fotos em lote e auditar o catálogo.',
+      },
+      {
+        question: 'Posso usar lazy loading em todas as imagens?',
+        answer:
+          'Não na foto principal do produto. Ela costuma ser o maior elemento visível ao abrir a página, e carregá-la com atraso piora o LCP. Use lazy loading só nas imagens abaixo da primeira dobra.',
+      },
+      {
+        question: 'WebP é aceito pelo Google?',
+        answer:
+          'Sim. O Google indexa imagens WebP e AVIF normalmente. Para feeds de marketplaces e Merchant Center, confira o formato aceito por cada canal; JPG e PNG são os mais compatíveis.',
       },
     ],
-    relatedSlugs: ['imagens-produto-conversao-ecommerce', 'checklist-imagens-catalogo-digital'],
+    relatedSlugs: ['dados-produto-google-shopping-ean', 'checklist-imagens-catalogo-digital'],
   },
   {
     slug: 'auditoria-catalogo-produtos-sem-imagem',
     title: 'Como auditar produtos sem imagem no catálogo',
     description:
-      'Um método prático para encontrar SKUs sem imagem, priorizar correções e organizar uma rotina de enriquecimento de catálogo por EAN.',
+      'Método passo a passo para encontrar produtos sem foto ou com foto errada, limpar os EANs da planilha, priorizar a correção e manter o catálogo em dia.',
     tag: 'Operação',
     publishedAt: '2026-09-14',
-    updatedAt: '2026-09-14',
-    readTime: '8 min',
-    keywords: ['produtos sem imagem', 'auditoria de catálogo', 'enriquecimento de catálogo', 'SKU sem foto'],
+    updatedAt: '2026-12-08',
+    readTime: '10 min',
+    keywords: [
+      'produtos sem imagem',
+      'auditoria de catálogo',
+      'enriquecimento de catálogo',
+      'SKU sem foto',
+      'planilha de EAN',
+    ],
     sections: [
       {
-        heading: 'Comece separando ausência de erro visual',
+        heading: 'O que a auditoria precisa responder',
         body: [
-          'Um produto sem imagem é fácil de encontrar em relatórios, mas o maior problema costuma estar nas imagens incorretas: embalagem antiga, variação errada, kit confundido com unidade ou foto genérica.',
-          'A auditoria deve separar três grupos: produtos sem foto, produtos com foto suspeita e produtos com foto aprovada. Essa classificação reduz retrabalho e facilita acompanhar evolução por categoria.',
+          'Uma auditoria de imagens não é "olhar o catálogo e ver o que está feio". É responder três perguntas com números: quantos produtos estão sem foto, quantos têm foto que precisa ser revista, e quanto disso dá para resolver em lote. Com essas respostas, você consegue estimar prazo e custo e explicar o plano para quem decide.',
+          'O método abaixo funciona para catálogos de algumas centenas a dezenas de milhares de produtos. Ele usa o EAN como chave, porque é o único identificador que é igual no seu ERP, na nota do fornecedor, no marketplace e na embalagem.',
         ],
       },
       {
-        heading: 'Use EAN como chave de conferência',
+        heading: 'Passo 1: exporte o catálogo do jeito certo',
         body: [
-          'Quando o catálogo tem EAN, a equipe ganha uma referência mais estável do que o nome do produto. Isso é útil porque fornecedores e marketplaces podem escrever o mesmo item de formas diferentes.',
-          'Ao consultar imagens por lote, é possível descobrir rapidamente quais códigos têm imagem disponível, quais precisam de produção própria e quais devem voltar para saneamento cadastral.',
+          'Exporte do ERP ou da plataforma da loja uma planilha com, no mínimo: SKU, EAN, nome, categoria, status (ativo/inativo), estoque e se o produto tem imagem. Se der, inclua vendas dos últimos 90 dias. Vai ser útil para priorizar.',
+          'Antes de abrir no Excel, formate a coluna de EAN como texto. Esse cuidado evita os dois problemas mais comuns: o Excel transformar 7891234567890 em 7,89123E+12 e cortar o zero à esquerda de códigos UPC de 12 dígitos. Os dois fazem o código deixar de bater com qualquer base.',
         ],
       },
       {
-        heading: 'Priorize pelo impacto comercial',
+        heading: 'Passo 2: limpe os EANs antes de consultar',
         body: [
-          'A fila de correção deve começar por itens com venda recorrente, tráfego relevante, campanha ativa, alto estoque ou maior margem. Depois, avance para categorias inteiras para manter consistência visual.',
-          'Registre data de revisão, origem da imagem e responsável pela aprovação. Esse histórico ajuda a explicar mudanças e evita que uma imagem antiga volte em integrações futuras.',
+          'Os problemas abaixo aparecem com muita frequência no campo de EAN. Separe-os antes de consultar imagens, porque nenhum serviço vai encontrar foto para um código inválido:',
+          'Campo vazio ou com zeros (0000000000000). Produto cadastrado sem código. Vai para saneamento com o fornecedor.',
+          'Código com dígito verificador errado. Geralmente erro de digitação. O último dígito do EAN é calculado a partir dos outros, então dá para detectar automaticamente. Teste os suspeitos no [verificador de código de barras](/verificar-codigo-de-barras).',
+          'Código interno começando com 2. Produtos de balança, de etiqueta própria ou de fabricação da loja usam essa faixa. Não existe foto de fabricante para eles. Vão direto para produção própria.',
+          'O mesmo EAN em vários SKUs. Pode ser kit cadastrado com o código da unidade, ou duplicidade de cadastro. Precisa de revisão manual.',
+          'Código de caixa (DUN-14, 14 dígitos) no lugar do código da unidade. Funciona para logística, mas a foto encontrada pode ser da caixa fechada.',
+          'Cuidado também com planilhas que têm muitas colunas além do EAN, como quantidade, preço e descrição. Ao colar tudo de uma vez em uma ferramenta de consulta, os números dessas colunas podem ser contados como códigos. Envie só a coluna de EAN, ou use uma ferramenta que identifique a coluna sozinha.',
+        ],
+      },
+      {
+        heading: 'Passo 3: descubra o que já dá para resolver em lote',
+        body: [
+          'Com a lista limpa, faça uma consulta em lote dos EANs dos produtos sem imagem. Na EAN Images, por exemplo, você envia a planilha e vê quantos códigos têm imagem disponível antes de pagar qualquer coisa. Isso já dá o primeiro número da auditoria: quantos produtos saem do "sem foto" de uma vez.',
+          'O que não for encontrado não é necessariamente erro. Pode ser produto novo, regional, importado sem cadastro nacional ou de marca própria. Para importados, o artigo sobre [código de barras de produtos importados](/blog/codigo-de-barras-produtos-importados) explica o que esperar.',
+        ],
+      },
+      {
+        heading: 'Passo 4: classifique tudo em grupos de ação',
+        body: [
+          'Ao final dos passos anteriores, cada produto cai em um grupo, e cada grupo tem uma ação diferente:',
+          'Sem foto, com imagem disponível pelo EAN: baixar em lote e subir. É o grupo mais barato e rápido de resolver.',
+          'Sem foto e sem imagem disponível: pedir ao fornecedor ou fotografar. Priorize pelos critérios do passo 5.',
+          'EAN inválido ou vazio: saneamento do cadastro antes de qualquer coisa.',
+          'Com foto, mas suspeita: embalagem antiga, variação trocada, foto genérica, marca d’água. Revisar com o [checklist de imagens](/blog/checklist-imagens-catalogo-digital).',
+          'Com foto aprovada: só entra na próxima revisão periódica.',
+          'Uma coluna "grupo" na planilha já basta. Com ela, você filtra, conta e acompanha a evolução semana a semana.',
+        ],
+      },
+      {
+        heading: 'Passo 5: priorize pelo impacto comercial',
+        body: [
+          'Dentro de cada grupo, a ordem de correção deve seguir o dinheiro: produtos com venda recorrente, com tráfego alto, em campanha ativa, com estoque alto parado ou com margem maior vêm primeiro.',
+          'Uma forma simples de ordenar é multiplicar as vendas dos últimos 90 dias pela margem e corrigir de cima para baixo. Não precisa ser perfeito. Precisa evitar que a equipe passe uma semana fotografando produto que vende uma unidade por mês enquanto o campeão de vendas segue sem foto.',
+          'O artigo sobre [como imagens impactam a conversão](/blog/imagens-produto-conversao-ecommerce) mostra quais erros de imagem costumam custar mais e ajuda a justificar a prioridade.',
+        ],
+      },
+      {
+        heading: 'Passo 6: transforme em rotina',
+        body: [
+          'A auditoria inicial resolve o acúmulo. Para não voltar ao mesmo ponto, crie uma regra de entrada: produto novo só é ativado com EAN válido e foto aprovada. E programe uma revisão periódica, mensal para catálogos que mudam muito e trimestral para os mais estáveis.',
+          'Registre a origem de cada imagem (fabricante, banco de imagens por EAN, produção própria), a data da revisão e quem aprovou. Esse histórico evita que uma foto antiga volte em uma migração de sistema ou integração com marketplace, e responde rápido a qualquer dúvida sobre direito de uso.',
+          'Momentos que pedem auditoria extra: entrada de fornecedor novo, migração de ERP ou de plataforma, entrada em um novo marketplace e troca de embalagem de marcas importantes.',
         ],
       },
     ],
@@ -1405,46 +1623,105 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Com que frequência devo auditar imagens do catálogo?',
         answer:
-          'Catálogos dinâmicos devem ser revisados de forma recorrente, especialmente após entrada de novos fornecedores, migração de ERP, troca de embalagens ou expansão para marketplaces.',
+          'Mensalmente para catálogos que recebem muitos produtos novos e trimestralmente para os mais estáveis. Faça também uma auditoria extra depois de migração de sistema, troca de fornecedor ou entrada em novo marketplace.',
       },
       {
         question: 'O que fazer quando não encontro imagem pelo EAN?',
         answer:
-          'Valide se o EAN está correto, confira se não há troca de variação e, se necessário, encaminhe o item para produção própria de imagem ou revisão com o fornecedor.',
+          'Primeiro confirme se o EAN é válido e se não é um código interno (começando com 2) ou de caixa (14 dígitos). Se o código estiver certo, peça a imagem ao fornecedor ou produza a foto. Produtos novos, regionais e de marca própria costumam cair nesse grupo.',
+      },
+      {
+        question: 'Por que a ferramenta diz que enviei mais códigos do que tenho?',
+        answer:
+          'Normalmente a planilha tinha outras colunas, como quantidade, preço ou descrição, e os valores delas foram lidos como códigos. Envie apenas a coluna de EAN ou uma planilha em que essa coluna seja fácil de identificar.',
+      },
+      {
+        question: 'Vale a pena auditar produtos inativos?',
+        answer:
+          'Só se houver plano de reativá-los. Concentre o esforço nos ativos com estoque. Os inativos podem entrar na regra de entrada: só voltam ao ar com EAN válido e foto aprovada.',
       },
     ],
-    relatedSlugs: ['baixar-imagens-produtos-pelo-ean', 'organizar-skus-marketplaces-ean'],
+    relatedSlugs: ['baixar-imagens-produtos-pelo-ean', 'checklist-imagens-catalogo-digital'],
   },
   {
     slug: 'dados-produto-google-shopping-ean',
     title: 'EAN, imagens e dados de produto para Google Shopping',
     description:
-      'Veja como identificadores, imagens e dados consistentes ajudam feeds de produto a ficarem mais confiáveis para canais de aquisição.',
+      'Como preencher GTIN/EAN, marca e imagem no feed do Merchant Center, os motivos de reprovação mais comuns e um checklist para o feed não perder alcance.',
     tag: 'Shopping',
     publishedAt: '2026-09-14',
-    updatedAt: '2026-09-14',
-    readTime: '7 min',
-    keywords: ['Google Shopping EAN', 'feed de produtos', 'GTIN Google Shopping', 'imagem produto Merchant Center'],
+    updatedAt: '2026-12-08',
+    readTime: '10 min',
+    keywords: [
+      'Google Shopping EAN',
+      'feed de produtos',
+      'GTIN Google Shopping',
+      'imagem produto Merchant Center',
+      'GTIN inválido Merchant Center',
+    ],
     sections: [
       {
-        heading: 'Feeds precisam de consistência entre campos',
+        heading: 'Por que o EAN pesa tanto no Google Shopping',
         body: [
-          'Em canais como Google Shopping, a imagem não trabalha sozinha. Ela precisa conversar com título, descrição, marca, categoria, preço, disponibilidade e identificadores como GTIN ou EAN.',
-          'Quando esses dados entram em conflito, o produto pode perder qualidade de anúncio, gerar reprovações ou criar uma experiência ruim para quem clica esperando outro item.',
+          'No Google Shopping, várias lojas vendem o mesmo produto. Para agrupar as ofertas e mostrar a sua para quem procura exatamente aquele item, o Google precisa saber, sem ambiguidade, que produto é esse. O identificador que faz isso é o GTIN, que no Brasil é o EAN do código de barras.',
+          'Sem o GTIN, ou com um GTIN errado, o Google tem que adivinhar pelo título e pela imagem. O resultado costuma ser alcance menor, oferta mostrada para buscas erradas ou produto reprovado. Com o GTIN certo, sua oferta entra na mesma ficha que as outras lojas e disputa pelo preço, pela disponibilidade e pela qualidade do anúncio.',
+          'Se você ainda confunde EAN, GTIN e código de barras, o [guia de EAN e GTIN](/blog/ean-gtin-codigo-barras-diferencas) explica a relação entre eles.',
         ],
       },
       {
-        heading: 'Por que o EAN reduz ambiguidade',
+        heading: 'Os campos do feed que precisam conversar entre si',
         body: [
-          'Produtos de varejo têm muitas variações parecidas. Um mesmo shampoo pode ter volumes, linhas, kits e refis diferentes. O EAN ajuda a confirmar exatamente qual versão está sendo oferecida.',
-          'Ao enriquecer imagens por EAN, a loja diminui a chance de associar uma foto bonita, mas incorreta, ao feed enviado para comparadores, marketplaces e campanhas.',
+          'gtin: o EAN do produto, só números, sem espaços. Use o código da unidade vendida. Se você vende o fardo, use o código do fardo.',
+          'brand: a marca que aparece na embalagem, escrita sempre do mesmo jeito.',
+          'mpn: o código do fabricante, útil quando o produto não tem GTIN.',
+          'identifier_exists: só deve ser "no" quando o produto realmente não tem GTIN nem MPN, como itens artesanais ou de fabricação própria. Marcar "no" para fugir do preenchimento faz o produto perder desempenho.',
+          'image_link: a foto principal, em URL pública e estável.',
+          'title e description: coerentes com a variação do GTIN. Se o GTIN é do sabor morango 1 kg, o título não pode dizer chocolate 500 g.',
+          'O ponto central é a coerência. O Google cruza esses campos com o que já sabe sobre aquele GTIN. Quando a marca, o título ou a imagem não batem com o código, o anúncio perde confiança, mesmo que cada campo isoladamente pareça certo.',
+        ],
+      },
+      {
+        heading: 'Por que o GTIN é recusado',
+        body: [
+          'Os avisos de GTIN mais comuns no Merchant Center têm causas bem conhecidas:',
+          'Dígito verificador errado. O último dígito do EAN é calculado a partir dos outros. Um número digitado errado é recusado na hora. Confira os suspeitos no [verificador de código de barras](/verificar-codigo-de-barras).',
+          'Código interno. Códigos que começam com 2 (e as faixas 02 e 04) são de uso interno das lojas, como produtos de balança e etiquetas próprias, e não são aceitos como GTIN.',
+          'Código gerado na internet. Números de sites que "geram EAN" grátis não estão registrados para a sua empresa e podem já pertencer a outro produto. O artigo [GTIN oficial vs GTIN aleatório](/blog/gtin-oficial-vs-gtin-aleatorio) mostra os riscos.',
+          'GTIN que pertence a outra marca. Quando o código está registrado para um fabricante diferente da marca informada, o produto pode ser reprovado ou ter alcance limitado.',
+          'Código da caixa no lugar da unidade. O DUN-14 identifica a embalagem de transporte. Se você vende a unidade, use o EAN-13 da unidade.',
+          'Zero à esquerda perdido. Planilhas cortam o zero inicial de códigos UPC de 12 dígitos. Formate a coluna como texto antes de gerar o feed.',
+        ],
+      },
+      {
+        heading: 'O que o Google espera da imagem',
+        body: [
+          'A imagem é o que o comprador vê primeiro no carrossel de Shopping. As regras gerais do Merchant Center pedem uma foto que mostre o produto vendido com clareza:',
+          'Sem texto promocional, preço, selo, logotipo da loja ou marca d’água sobre a foto principal.',
+          'Sem bordas, molduras ou montagens com vários produtos quando você vende um só.',
+          'O produto ocupando boa parte do quadro, de preferência em fundo neutro.',
+          'Imagem que mostre a variação certa. Se o GTIN é do sabor morango, a foto é a do morango.',
+          'URL que o Google consiga baixar: pública, sem login, sem bloqueio no robots.txt e estável. Se a URL muda, o Google precisa processar a imagem de novo.',
+          'Quando a foto vem de um banco de imagens por EAN, como a EAN Images, a imagem já está ligada ao mesmo código que vai no campo gtin, o que reduz o risco de foto e identificador apontarem para produtos diferentes.',
         ],
       },
       {
         heading: 'Checklist antes de enviar ou atualizar o feed',
         body: [
-          'Confirme se a imagem abre publicamente, não está bloqueada por robots, carrega rápido e representa o produto vendido. Verifique também se título, GTIN/EAN, marca e categoria seguem o mesmo cadastro mestre.',
-          'Depois de publicar, monitore relatórios do Merchant Center e Search Console para identificar páginas com queda de impressão, problemas de rastreamento ou avisos de qualidade.',
+          '1. Todos os produtos com GTIN válido (dígito verificador conferido, sem códigos internos).',
+          '2. GTIN da unidade vendida, não da caixa.',
+          '3. Marca escrita igual em todos os produtos e igual à embalagem.',
+          '4. Título com marca, tipo, variação e tamanho, coerente com o GTIN.',
+          '5. Foto principal limpa, sem texto ou marca d’água, mostrando a variação certa.',
+          '6. URLs de imagem públicas e estáveis.',
+          '7. Página do produto no site com o mesmo preço, disponibilidade e GTIN do feed. Os dados estruturados da página ajudam o Google a confirmar isso. Veja o guia de [SEO para imagens de produtos](/blog/seo-para-imagens-de-produtos).',
+        ],
+      },
+      {
+        heading: 'Depois de publicar: o que acompanhar',
+        body: [
+          'No Merchant Center, acompanhe o diagnóstico de produtos semanalmente. Os avisos de identificador e de imagem costumam aparecer antes de a reprovação acontecer de fato. Corrija pela causa (o cadastro), não só no feed, senão o erro volta na próxima sincronização.',
+          'No Search Console, acompanhe as páginas de produto: se estão indexadas e se os dados estruturados de produto estão válidos. Feed e página precisam contar a mesma história.',
+          'Se muitos produtos estão sem foto ou com foto inadequada, trate como projeto e não como correção pontual. O método de [auditoria de produtos sem imagem](/blog/auditoria-catalogo-produtos-sem-imagem) ajuda a medir e priorizar.',
         ],
       },
     ],
@@ -1452,12 +1729,22 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'EAN é obrigatório no Google Shopping?',
         answer:
-          'Produtos que têm identificadores oficiais geralmente devem informá-los no feed. As exigências podem variar por categoria e disponibilidade real do identificador.',
+          'Para produtos de marca que têm código de barras, o Google pede o GTIN. Sem ele, o produto pode ter desempenho limitado ou ser reprovado. Produtos artesanais ou de fabricação própria, que realmente não têm GTIN, podem usar identifier_exists igual a "no".',
       },
       {
-        question: 'Imagem errada pode prejudicar campanha?',
+        question: 'Posso usar um EAN gerado na internet no Merchant Center?',
         answer:
-          'Sim. Ela pode gerar baixa confiança, cliques desperdiçados, reprovação em canais de venda ou conversão menor porque o comprador não reconhece o item correto.',
+          'Não é recomendado. Códigos gerados aleatoriamente não estão registrados para sua empresa, podem pertencer a outro produto e costumam ser recusados. Para produtos próprios, o caminho é registrar a empresa na GS1 Brasil.',
+      },
+      {
+        question: 'Imagem errada pode prejudicar a campanha?',
+        answer:
+          'Sim. Ela pode gerar reprovação, cliques de pessoas que procuravam outro produto e devoluções. Foto e GTIN precisam mostrar a mesma variação.',
+      },
+      {
+        question: 'Por que meu GTIN aparece como inválido se o código está na embalagem?',
+        answer:
+          'As causas mais comuns são zero à esquerda perdido na planilha, código convertido em notação científica pelo Excel, código da caixa no lugar da unidade ou erro de digitação. Confira o código com um verificador de dígito.',
       },
     ],
     relatedSlugs: ['seo-para-imagens-de-produtos', 'ean-gtin-codigo-barras-diferencas'],
@@ -1466,32 +1753,67 @@ export const blogPosts: BlogPost[] = [
     slug: 'geo-seo-ia-generativa-ecommerce',
     title: 'GEO e SEO para e-commerce: o que realmente importa na busca com IA',
     description:
-      'Um resumo prático das recomendações do Google para aparecer melhor na busca tradicional e nas experiências com IA generativa.',
+      'O que o Google diz sobre aparecer nas respostas com IA, o que muda (e o que não muda) para lojas virtuais e um plano prático para catálogo, conteúdo e dados de produto.',
     tag: 'GEO',
     publishedAt: '2026-09-14',
-    updatedAt: '2026-09-14',
-    readTime: '8 min',
-    keywords: ['GEO para e-commerce', 'SEO IA generativa', 'AEO GEO', 'busca com IA Google'],
+    updatedAt: '2026-12-08',
+    readTime: '10 min',
+    keywords: [
+      'GEO para e-commerce',
+      'SEO IA generativa',
+      'AEO GEO',
+      'busca com IA Google',
+      'AI Overviews e-commerce',
+    ],
     sections: [
       {
-        heading: 'GEO não substitui SEO',
+        heading: 'O que é GEO e por que todo mundo está falando disso',
         body: [
-          'O Google orienta que a otimização para experiências de IA generativa continua apoiada nas mesmas bases de SEO: conteúdo útil, páginas rastreáveis, boa experiência e informações confiáveis.',
-          'Para um e-commerce ou ferramenta de catálogo, isso significa explicar problemas reais do usuário, mostrar processo, organizar conteúdo por seções claras e manter páginas técnicas acessíveis ao rastreamento.',
+          'GEO (Generative Engine Optimization) é o nome que o mercado deu ao esforço de aparecer nas respostas geradas por IA: os resumos de IA do Google, o Modo IA, o ChatGPT com busca, o Perplexity e o Copilot. Em vez de uma lista de links, a pessoa recebe uma resposta pronta com algumas fontes citadas. A pergunta que todo lojista faz é: como ser uma dessas fontes?',
+          'A resposta curta, e a que o próprio Google dá na sua documentação para donos de sites, é que não existe uma otimização separada para IA. Os recursos de IA da Pesquisa Google usam o mesmo índice e os mesmos sistemas de qualidade da busca tradicional. Uma página que não está indexada, ou que não é útil, não vira fonte de resposta.',
         ],
       },
       {
-        heading: 'Conteúdo precisa trazer experiência própria',
+        heading: 'O que o Google confirma (e o que é mito)',
         body: [
-          'Páginas genéricas sobre “dicas para vender mais” dificilmente se destacam. O conteúdo mais forte nasce da prática: auditoria de SKU, erros de EAN, imagem trocada, feed reprovado, rotina de marketplace e impacto operacional.',
-          'Esse tipo de material é melhor para pessoas e também mais fácil de ser citado em respostas de IA, porque oferece detalhes específicos que não parecem apenas uma reciclagem do que já existe.',
+          'Confirmado: para aparecer nos recursos de IA, a página precisa estar indexada e apta a aparecer na Pesquisa com snippet. Não há requisito técnico extra.',
+          'Confirmado: as boas práticas continuam as mesmas: conteúdo útil e original, páginas rastreáveis, links internos que ajudam a encontrar o conteúdo, boa experiência de página e dados estruturados que correspondem ao que está visível.',
+          'Confirmado: você controla o uso do seu conteúdo nos resumos com os mesmos controles de snippet de sempre, como nosnippet, data-nosnippet e max-snippet.',
+          'Mito: "é preciso criar um arquivo llms.txt para aparecer no Google". O Google não usa esse arquivo na Pesquisa. Ele pode ser útil para outras ferramentas, mas não é fator de ranking.',
+          'Mito: "dados estruturados especiais para IA". Não existe marcação específica para isso. Os dados estruturados comuns (Product, FAQ, Article, Organization) ajudam o Google a entender a página, e é só isso.',
+          'Mito: "quebrar o conteúdo em dezenas de páginas pequenas, uma para cada pergunta". Páginas quase iguais e rasas costumam ficar fora do índice, e aí não aparecem em lugar nenhum.',
         ],
       },
       {
-        heading: 'Evite atalhos que não ajudam o usuário',
+        heading: 'O que muda de verdade para uma loja virtual',
         body: [
-          'Não é necessário criar marcações especiais para IA, dividir conteúdo artificialmente ou publicar páginas quase iguais para cada variação de consulta. Isso pode enfraquecer o site em vez de melhorar.',
-          'A estratégia mais sustentável é criar um acervo enxuto de páginas completas, interligadas e atualizadas, com dados estruturados quando eles representam fielmente o conteúdo visível.',
+          'O que muda é o tipo de busca que chega até você. Perguntas longas e específicas ("qual sabonete líquido sem perfume para pele sensível em embalagem de 1 litro") são respondidas diretamente pela IA, que monta a resposta com informações de várias páginas. Quem tem os dados mais completos e claros sobre o produto tem mais chance de ser usado como fonte.',
+          'Para e-commerce, isso põe o catálogo no centro. As respostas de IA sobre produtos dependem de dados precisos: nome, marca, variação, tamanho, preço, disponibilidade, foto e identificador. Lojas com cadastro incompleto, sem foto ou com foto da variação errada ficam em desvantagem, tanto para a IA quanto para o comprador.',
+          'Outro ponto: para buscas de compra, o Google usa intensamente os dados do Merchant Center e do Shopping Graph. Ter um feed limpo, com GTIN correto e imagem adequada, passou a valer também para as experiências com IA. O guia de [dados de produto para Google Shopping](/blog/dados-produto-google-shopping-ean) mostra o que preencher.',
+        ],
+      },
+      {
+        heading: 'Plano prático em quatro frentes',
+        body: [
+          '1. Indexação primeiro. Abra o relatório de indexação do Search Console e veja quais páginas estão como "rastreada, mas não indexada" ou "detectada, mas não indexada". Página fora do índice não aparece nem na busca comum nem na IA. Para essas páginas, reforce o conteúdo, ligue-as a outras páginas do site com links no texto e peça a indexação de novo pela inspeção de URL.',
+          '2. Catálogo completo. Cada produto ativo precisa de EAN válido, título com marca e variação, descrição própria e foto correta. Comece pelos mais vendidos. O método de [auditoria de produtos sem imagem](/blog/auditoria-catalogo-produtos-sem-imagem) ajuda a medir quanto falta.',
+          '3. Conteúdo com experiência real. Guias que só repetem "dicas para vender mais" não se destacam. O conteúdo citado costuma ter detalhes que só quem opera conhece: o erro de planilha que faz o EAN virar 7,89E+12, o código interno que começa com 2 e nunca terá foto de fabricante, a reprovação no Merchant Center por código de caixa no lugar da unidade. Escreva sobre os problemas que sua equipe resolve todo dia.',
+          '4. Dados estruturados fiéis. Marque produtos com Product (incluindo gtin13, image, offers) e perguntas reais com FAQ, sempre com as mesmas informações que aparecem na página. Marcação que não bate com o conteúdo visível é ignorada ou penalizada.',
+        ],
+      },
+      {
+        heading: 'Imagens também contam na busca com IA',
+        body: [
+          'As respostas de IA e o Modo IA são cada vez mais visuais, principalmente em buscas de produto. Elas mostram fotos tiradas das páginas e dos feeds. Uma imagem nítida, da variação certa, com texto alternativo descritivo e ligada ao GTIN tem mais chance de ser exibida do que uma foto genérica.',
+          'O guia de [SEO para imagens de produtos](/blog/seo-para-imagens-de-produtos) cobre o que fazer na página, e o [checklist de imagens para catálogo](/blog/checklist-imagens-catalogo-digital) cobre a revisão em lote.',
+        ],
+      },
+      {
+        heading: 'Como medir o resultado',
+        body: [
+          'O tráfego vindo dos recursos de IA do Google aparece junto com a busca comum no relatório de desempenho do Search Console. Não há um filtro separado. O que dá para acompanhar é o conjunto: número de páginas indexadas, impressões e cliques em consultas longas, e a posição média das páginas de produto e dos guias.',
+          'Para outros assistentes, como ChatGPT e Perplexity, olhe as origens de tráfego no seu analytics (chatgpt.com, perplexity.ai e similares). Os volumes ainda são pequenos para a maioria das lojas, mas costumam chegar com intenção de compra alta, porque a pessoa já recebeu a recomendação antes de clicar.',
+          'O indicador mais confiável, no fim, continua o mesmo de sempre: mais páginas úteis indexadas, mais impressões em buscas relevantes e mais vendas vindas de busca orgânica.',
         ],
       },
     ],
@@ -1499,12 +1821,22 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Preciso criar um arquivo llms.txt para ranquear no Google?',
         answer:
-          'Não para o Google. Segundo o guia oficial, a Pesquisa Google não usa arquivos llms.txt como requisito ou vantagem de ranking, embora eles possam ser mantidos para outros sistemas.',
+          'Não. A Pesquisa Google não usa llms.txt. O arquivo pode ser mantido para outras ferramentas de IA, mas não é requisito nem vantagem para aparecer no Google.',
       },
       {
         question: 'Dados estruturados garantem presença em respostas de IA?',
         answer:
-          'Não. Eles ajudam a clareza e podem qualificar páginas para recursos de pesquisa, mas não são uma marcação especial para IA nem garantem exibição.',
+          'Não. Eles ajudam o Google a entender a página e podem qualificá-la para resultados com preço e avaliações, mas não existe marcação especial para IA nem garantia de exibição.',
+      },
+      {
+        question: 'Minha loja precisa de uma estratégia separada para IA?',
+        answer:
+          'Não. A base é a mesma do SEO: páginas indexadas, conteúdo útil e original, catálogo completo e dados de produto corretos. O que muda é a importância de ter informações detalhadas e precisas sobre cada produto.',
+      },
+      {
+        question: 'Como saber se minha loja aparece nas respostas de IA do Google?',
+        answer:
+          'O Search Console soma esse tráfego ao da busca comum, sem relatório separado. Acompanhe páginas indexadas, impressões e cliques em consultas longas e o tráfego vindo de assistentes como ChatGPT e Perplexity no seu analytics.',
       },
     ],
     relatedSlugs: ['seo-para-imagens-de-produtos', 'dados-produto-google-shopping-ean'],
@@ -1513,6 +1845,32 @@ export const blogPosts: BlogPost[] = [
 
 export function getBlogPost(slug: string) {
   return blogPosts.find((post) => post.slug === slug);
+}
+
+/**
+ * Posts para "Continue lendo": os escolhidos à mão, depois os vizinhos na
+ * lista (circular) e por fim os do mesmo assunto. Os vizinhos garantem que
+ * todo post receba links de pelo menos dois outros, o que ajuda o Google
+ * a rastrear e indexar posts que só eram linkados pela página /blog.
+ */
+export function getRelatedPosts(post: BlogPost, limit = 4): BlogPost[] {
+  const index = blogPosts.findIndex((item) => item.slug === post.slug);
+  const neighbors = [1, 2].map((step) => blogPosts[(index + step) % blogPosts.length]);
+  const sameTag = blogPosts.filter((item) => item.tag === post.tag);
+  const candidates = [
+    ...(post.relatedSlugs ?? []).map((slug) => getBlogPost(slug)),
+    ...neighbors,
+    ...sameTag,
+  ];
+
+  const picked: BlogPost[] = [];
+  for (const candidate of candidates) {
+    if (!candidate || candidate.slug === post.slug) continue;
+    if (picked.some((item) => item.slug === candidate.slug)) continue;
+    picked.push(candidate);
+    if (picked.length === limit) break;
+  }
+  return picked;
 }
 
 export function getBlogPostUrl(slug: string) {

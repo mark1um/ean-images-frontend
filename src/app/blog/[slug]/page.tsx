@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { blogPosts, getArticleSchema, getBlogPost, getBlogPostUrl, getFaqSchema } from '@/lib/blog-posts';
+import { blogPosts, getArticleSchema, getBlogPost, getBlogPostUrl, getFaqSchema, getRelatedPosts } from '@/lib/blog-posts';
 import { absoluteUrl, siteName } from '@/lib/site';
 
 type BlogPostPageProps = {
@@ -49,6 +50,27 @@ export function generateMetadata({ params }: BlogPostPageProps): Metadata {
   };
 }
 
+// Links internos no texto dos posts: [texto](/caminho). Só aceita caminhos do
+// próprio site, para o conteúdo não virar porta de link externo.
+const INLINE_LINK = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+
+function renderInlineLinks(text: string) {
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const match of text.matchAll(INLINE_LINK)) {
+    const start = match.index ?? 0;
+    if (start > last) parts.push(text.slice(last, start));
+    parts.push(
+      <Link key={start} href={match[2]} className="font-medium text-acao underline underline-offset-2 hover:no-underline">
+        {match[1]}
+      </Link>
+    );
+    last = start + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
+
 export default function BlogPostPage({ params }: BlogPostPageProps) {
   const post = getBlogPost(params.slug);
 
@@ -87,9 +109,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
     href: '/',
     label: 'Buscar imagens agora',
   };
-  const relatedPosts = post.relatedSlugs
-    ?.map((slug) => getBlogPost(slug))
-    .filter((relatedPost): relatedPost is NonNullable<typeof relatedPost> => Boolean(relatedPost));
+  const relatedPosts = getRelatedPosts(post);
 
   return (
     <div className="min-h-screen bg-fundo">
@@ -133,7 +153,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
                 {section.body.map((block, index) =>
                   typeof block === 'string' ? (
                     <p key={block} className="text-tinta-2 leading-relaxed">
-                      {block}
+                      {renderInlineLinks(block)}
                     </p>
                   ) : (
                     <figure key={`code-${index}`} className="rounded-lg border border-linha-forte bg-superficie">
@@ -167,7 +187,7 @@ export default function BlogPostPage({ params }: BlogPostPageProps) {
           </section>
         )}
 
-        {relatedPosts?.length && (
+        {relatedPosts.length > 0 && (
           <section className="mt-12 border-t border-linha pt-8">
             <h2 className="text-2xl font-bold text-tinta mb-6">Continue lendo</h2>
             <div className="grid gap-4 sm:grid-cols-2">

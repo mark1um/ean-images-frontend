@@ -56,12 +56,6 @@ const staticRoutes: MetadataRoute.Sitemap = [
     priority: 0.8,
   },
   {
-    url: `${siteUrl}/status`,
-    lastModified: pagesUpdatedAt,
-    changeFrequency: 'weekly',
-    priority: 0.5,
-  },
-  {
     url: `${siteUrl}/remocao-de-conteudo`,
     lastModified: new Date('2026-11-26'),
     changeFrequency: 'yearly',

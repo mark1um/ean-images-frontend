@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   description:
     'Acompanhe o status dos principais serviços da EAN Images: busca por EAN, pagamentos, entrega por e-mail e API.',
   alternates: { canonical: `${siteUrl}/status` },
+  // Página de serviço, sem conteúdo para busca: fora do índice, links seguidos
+  robots: { index: false, follow: true },
   openGraph: {
     images: [defaultOgImage],
     type: 'website',
