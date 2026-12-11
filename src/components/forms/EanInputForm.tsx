@@ -135,7 +135,7 @@ export function EanInputForm({ onSubmit, isLoading }: EanInputFormProps) {
                   {isDragActive ? 'Solte o arquivo aqui' : 'Arraste ou clique para selecionar'}
                 </p>
                 <p className="text-tinta-3 text-sm mt-1">
-                  .xlsx, .csv ou .txt — máximo 5MB e 10.000 EANs
+                  .xlsx, .csv ou .txt — máximo 5MB e 30.000 EANs
                 </p>
               </div>
             ) : (
